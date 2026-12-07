@@ -24,7 +24,20 @@ function destinoItera(params: URLSearchParams) {
   return destino.toString();
 }
 
-export default function FormItera() {
+type Props = {
+  titulo?: string;
+  texto?: string;
+  botao?: string;
+  // Usado quando a visita chega sem utm_campaign
+  campanhaPadrao?: string;
+};
+
+export default function FormItera({
+  titulo = "Sua conta na ITERA começa aqui.",
+  texto = "Deixe seu nome e WhatsApp. No próximo passo você abre sua conta no site da ITERA.",
+  botao = "Continuar para a ITERA",
+  campanhaPadrao = "",
+}: Props = {}) {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [aceite, setAceite] = useState(false);
@@ -64,7 +77,7 @@ export default function FormItera() {
           aceite,
           empresa,
           origem: params.get("utm_source") ?? "",
-          campanha: params.get("utm_campaign") ?? "",
+          campanha: params.get("utm_campaign") ?? campanhaPadrao,
           conteudo: params.get("utm_content") ?? "",
         }),
         signal: AbortSignal.timeout(6000),
@@ -119,12 +132,9 @@ export default function FormItera() {
         Passo 1 de 2
       </span>
       <h1 className="font-serif font-semibold text-evergreen text-[clamp(28px,7vw,36px)] leading-[1.08] tracking-[-0.015em] mt-2.5 mb-3">
-        Sua conta na ITERA começa aqui.
+        {titulo}
       </h1>
-      <p className="text-[16px] text-muted mb-7">
-        Deixe seu nome e WhatsApp. No próximo passo você abre sua conta no site
-        da ITERA.
-      </p>
+      <p className="text-[16px] text-muted mb-7">{texto}</p>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
@@ -210,7 +220,7 @@ export default function FormItera() {
           disabled={enviando}
           className="w-full bg-evergreen text-bone font-semibold text-[16px] py-4 rounded-lg transition-colors hover:bg-evergreen-700 disabled:opacity-70 inline-flex gap-2 items-center justify-center"
         >
-          {enviando ? "Um instante..." : "Continuar para a ITERA"}
+          {enviando ? "Um instante..." : botao}
           {!enviando && <ArrowRight size={18} aria-hidden="true" />}
         </button>
       </form>
