@@ -31,8 +31,8 @@ const beneficios = [
 
 const passos = [
   "Deixe seu nome e WhatsApp aqui embaixo.",
-  "Chame a Elaine, do meu time, no WhatsApp. A mensagem já vai pronta.",
-  "Ela te ajuda a abrir a conta na ITERA, sem custo nem mensalidade, e libera seu acesso.",
+  "Abra sua conta pelo meu link da ITERA, que aparece no próximo passo. Não tem custo nem mensalidade.",
+  "Chame a Elaine, do meu time, no WhatsApp. Ela te ajuda e libera seu acesso.",
   "Siga o passo a passo de instalação do robô em robos.tradernation.com.br.",
 ];
 
@@ -120,9 +120,23 @@ export default function QuinzeDiasPage() {
             </li>
           ))}
         </ol>
-        <p className="text-[15px] text-muted mb-10">
+        <p className="text-[15px] text-muted mb-5">
           Os 15 dias só começam a contar quando o seu acesso é liberado.
         </p>
+        <div className="rounded-xl border border-brass/40 bg-paper p-5 mb-10">
+          <p className="text-[16px] text-ink/85">
+            <strong className="text-evergreen">
+              Já tem conta na XP Investimentos?
+            </strong>{" "}
+            Também vale. Você transfere sua conta ou abre uma subconta com a
+            ITERA. A Elaine te ajuda.
+          </p>
+          <p className="text-[15px] text-ink/85 mt-3">
+            <strong className="text-evergreen">Importante:</strong> conta nova,
+            transferência ou subconta, tudo precisa ser feito pelo meu link da
+            ITERA. Sem ele, os 15 dias não são liberados.
+          </p>
+        </div>
 
         <div
           id="comecar"
@@ -130,7 +144,7 @@ export default function QuinzeDiasPage() {
         >
           <FormItera
             titulo="Quero meus 15 dias."
-            texto="Deixe seu nome e WhatsApp. No próximo passo você chama a Elaine, do meu time, no WhatsApp."
+            texto="Deixe seu nome e WhatsApp. No próximo passo aparecem o meu link da ITERA e o WhatsApp da Elaine, do meu time."
             botao="Quero meus 15 dias"
             campanhaPadrao="15dias"
             whatsappEquipe="5511934078388"

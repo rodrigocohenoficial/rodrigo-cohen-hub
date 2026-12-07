@@ -120,12 +120,28 @@ export default function FormItera({
         <h1 className="font-serif font-semibold text-evergreen text-[clamp(28px,7vw,36px)] leading-[1.08] tracking-[-0.015em] mt-2.5 mb-3">
           Falta pouco, {primeiroNome}.
         </h1>
-        <p className="text-[16px] text-muted mb-7">
-          Agora chame a {nomeEquipe}, do meu time, no WhatsApp. A mensagem já
-          vai pronta, é só enviar. Ela te ajuda a abrir a conta e libera seus
-          15 dias.
+        <p className="text-[16px] text-muted mb-6">
+          Conta nova, transferência da sua conta XP Investimentos ou subconta:
+          tudo precisa ser feito pelo meu link da ITERA. Sem ele, os 15 dias
+          não são liberados.
         </p>
 
+        <p className="text-[15px] font-semibold text-ink mb-2">
+          1. Siga o passo a passo no meu link
+        </p>
+        <a
+          href={destino}
+          target="_blank"
+          rel="noopener"
+          className="w-full mb-6 bg-evergreen text-bone font-semibold text-[16px] py-4 rounded-lg transition-colors hover:bg-evergreen-700 inline-flex gap-2 items-center justify-center"
+        >
+          Ir para o meu link da ITERA
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+
+        <p className="text-[15px] font-semibold text-ink mb-2">
+          2. Chame a {nomeEquipe} no WhatsApp
+        </p>
         <a
           href={linkWhatsapp}
           target="_blank"
@@ -135,16 +151,9 @@ export default function FormItera({
           <MessageCircle size={18} aria-hidden="true" />
           Chamar a {nomeEquipe} no WhatsApp
         </a>
-
-        <p className="text-[14px] text-muted text-center mt-5">
-          Quer adiantar?{" "}
-          <a
-            href={destino}
-            className="text-evergreen underline underline-offset-2"
-          >
-            Abra sua conta na ITERA
-          </a>
-          .
+        <p className="text-[14px] text-muted mt-3">
+          A mensagem já vai pronta. A {nomeEquipe} te ajuda em qualquer etapa e
+          libera seus 15 dias.
         </p>
       </>
     );
