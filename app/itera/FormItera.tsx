@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 
 const ITERA_URL = "https://iterainvestimentos.com.br/cohen";
 
@@ -30,6 +30,11 @@ type Props = {
   botao?: string;
   // Usado quando a visita chega sem utm_campaign
   campanhaPadrao?: string;
+  // Se vier, o passo 2 manda a pessoa chamar a equipe no WhatsApp
+  // (só dígitos, com DDI). Na mensagem, {nome} vira o nome da pessoa.
+  whatsappEquipe?: string;
+  nomeEquipe?: string;
+  mensagemWhatsapp?: string;
 };
 
 export default function FormItera({
@@ -37,6 +42,9 @@ export default function FormItera({
   texto = "Deixe seu nome e WhatsApp. No próximo passo você abre sua conta no site da ITERA.",
   botao = "Continuar para a ITERA",
   campanhaPadrao = "",
+  whatsappEquipe = "",
+  nomeEquipe = "",
+  mensagemWhatsapp = "",
 }: Props = {}) {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -44,6 +52,15 @@ export default function FormItera({
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [destino, setDestino] = useState("");
+
+  // Depois do envio, leva a pessoa até o passo 2. Na /15dias o formulário
+  // fica no meio da página, então rola até a caixa dele, não até o topo.
+  useEffect(() => {
+    if (!destino) return;
+    const caixa = document.getElementById("comecar");
+    if (caixa) caixa.scrollIntoView();
+    else window.scrollTo({ top: 0 });
+  }, [destino]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -88,7 +105,49 @@ export default function FormItera({
 
     setDestino(destinoItera(params));
     setEnviando(false);
-    window.scrollTo({ top: 0 });
+  }
+
+  if (destino && whatsappEquipe) {
+    const primeiroNome = nome.trim().split(/\s+/)[0];
+    const linkWhatsapp = `https://wa.me/${whatsappEquipe}?text=${encodeURIComponent(
+      mensagemWhatsapp.replaceAll("{nome}", nome.trim()),
+    )}`;
+    return (
+      <>
+        <span className="text-[12px] tracking-[0.16em] uppercase font-semibold text-brass">
+          Passo 2 de 2
+        </span>
+        <h1 className="font-serif font-semibold text-evergreen text-[clamp(28px,7vw,36px)] leading-[1.08] tracking-[-0.015em] mt-2.5 mb-3">
+          Falta pouco, {primeiroNome}.
+        </h1>
+        <p className="text-[16px] text-muted mb-7">
+          Agora chame a {nomeEquipe}, do meu time, no WhatsApp. A mensagem já
+          vai pronta, é só enviar. Ela te ajuda a abrir a conta e libera seus
+          15 dias.
+        </p>
+
+        <a
+          href={linkWhatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full bg-[#1F8F4E] text-white font-semibold text-[16px] py-4 rounded-lg transition-colors hover:bg-[#187540] inline-flex gap-2 items-center justify-center"
+        >
+          <MessageCircle size={18} aria-hidden="true" />
+          Chamar a {nomeEquipe} no WhatsApp
+        </a>
+
+        <p className="text-[14px] text-muted text-center mt-5">
+          Quer adiantar?{" "}
+          <a
+            href={destino}
+            className="text-evergreen underline underline-offset-2"
+          >
+            Abra sua conta na ITERA
+          </a>
+          .
+        </p>
+      </>
+    );
   }
 
   if (destino) {

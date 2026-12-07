@@ -31,8 +31,8 @@ const beneficios = [
 
 const passos = [
   "Deixe seu nome e WhatsApp aqui embaixo.",
-  "Abra sua conta no site da ITERA. Não tem custo nem mensalidade.",
-  "Meu time te chama no WhatsApp e libera seu acesso.",
+  "Chame a Elaine, do meu time, no WhatsApp. A mensagem já vai pronta.",
+  "Ela te ajuda a abrir a conta na ITERA, sem custo nem mensalidade, e libera seu acesso.",
   "Siga o passo a passo de instalação do robô em robos.tradernation.com.br.",
 ];
 
@@ -130,9 +130,12 @@ export default function QuinzeDiasPage() {
         >
           <FormItera
             titulo="Quero meus 15 dias."
-            texto="Deixe seu nome e WhatsApp. No próximo passo você abre sua conta no site da ITERA."
+            texto="Deixe seu nome e WhatsApp. No próximo passo você chama a Elaine, do meu time, no WhatsApp."
             botao="Quero meus 15 dias"
             campanhaPadrao="15dias"
+            whatsappEquipe="5511934078388"
+            nomeEquipe="Elaine"
+            mensagemWhatsapp="Oi, Elaine! Sou {nome}. Vim pela página dos 15 dias do Rodrigo Cohen e quero liberar o robô e a Sala ao Vivo."
           />
         </div>
 
