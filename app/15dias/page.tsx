@@ -6,7 +6,7 @@ import FormItera from "../itera/FormItera";
 export const metadata: Metadata = {
   title: "15 dias de robô e Sala ao Vivo",
   description:
-    "Condição da Lista VIP da Black: abra sua conta na ITERA e libere 15 dias do robô CohenScalper, da Sala ao Vivo e dos cursos para iniciantes.",
+    "Pra quem ficou de fora da Black: abra sua conta na ITERA e libere 15 dias do robô CohenScalper, da Sala ao Vivo e dos cursos para iniciantes.",
   robots: { index: false, follow: false },
 };
 
@@ -60,7 +60,7 @@ export default function QuinzeDiasPage() {
         </div>
 
         <span className="inline-block text-[12px] tracking-[0.16em] uppercase font-semibold text-brass">
-          Condição exclusiva da Lista VIP da Black
+          Pra quem ficou de fora da Black
         </span>
         <h1 className="font-serif font-semibold text-evergreen text-[clamp(32px,8vw,46px)] leading-[1.05] tracking-[-0.02em] mt-3 mb-4">
           Ficou de fora da Black? Comece pelos 15 dias.
