@@ -10,6 +10,15 @@ function texto(valor: unknown, max: number) {
   return /^[=+\-@]/.test(limpo) ? `'${limpo}` : limpo;
 }
 
+// Aceita o número com +55 ou 0 na frente: grava só DDD + número (10 ou 11 dígitos)
+function normalizarWhatsapp(valor: unknown) {
+  if (typeof valor !== "string") return "";
+  let digitos = valor.replace(/\D/g, "");
+  if (digitos.length >= 12 && digitos.startsWith("55")) digitos = digitos.slice(2);
+  if (digitos.length >= 11 && digitos.startsWith("0")) digitos = digitos.replace(/^0+/, "");
+  return digitos;
+}
+
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
   try {
@@ -22,8 +31,7 @@ export async function POST(request: NextRequest) {
   if (texto(body.empresa, 100)) return Response.json({ ok: true });
 
   const nome = texto(body.nome, 120);
-  const whatsapp =
-    typeof body.whatsapp === "string" ? body.whatsapp.replace(/\D/g, "") : "";
+  const whatsapp = normalizarWhatsapp(body.whatsapp);
 
   if (
     nome.length < 2 ||
