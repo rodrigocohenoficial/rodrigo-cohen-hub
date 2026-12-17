@@ -1,10 +1,12 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { NextRequest } from "next/server";
 import {
+  erroPermanente,
   lerHistorico,
   responder,
   saidaEspera,
   saidaFollowupPadrao,
+  saidaForaDoAr,
   saidaTransbordo,
 } from "@/lib/sdr";
 
@@ -38,8 +40,8 @@ export async function POST(request: NextRequest) {
 
   const promptBase = process.env.SDR_PROMPT;
   if (!promptBase || !process.env.ANTHROPIC_API_KEY) {
-    console.error("[sdr] SDR_PROMPT ou ANTHROPIC_API_KEY ausente");
-    return Response.json(saidaTransbordo([], "SDR sem configuração"));
+    console.error("[sdr] ALERTA: SDR_PROMPT ou ANTHROPIC_API_KEY ausente");
+    return Response.json(saidaForaDoAr([]));
   }
 
   const corpo = lerCorpo(await request.text());
@@ -67,6 +69,11 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     console.error("[sdr] falha", jaFalhou ? "(2a vez)" : "", err);
     if (followup) return Response.json(saidaFollowupPadrao(turnos));
+    // Chave inválida, sem crédito etc.: tentar de novo não adianta.
+    if (erroPermanente(err)) {
+      console.error("[sdr] ALERTA: SDR fora do ar, lead passado para a Elaine");
+      return Response.json(saidaForaDoAr(turnos));
+    }
     if (jaFalhou) {
       return Response.json(saidaTransbordo(turnos, "o SDR não respondeu a tempo"));
     }
