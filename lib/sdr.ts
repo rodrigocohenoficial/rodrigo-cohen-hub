@@ -137,6 +137,34 @@ export function saidaTransbordo(turnos: Turno[], motivo: string): SaidaSdr {
   };
 }
 
+// Erro que não melhora tentando de novo: chave da API inválida, sem
+// permissão, sem crédito ou modelo inexistente.
+export function erroPermanente(err: unknown): boolean {
+  return (
+    err instanceof Anthropic.APIError &&
+    [400, 401, 403, 404].includes(err.status ?? 0)
+  );
+}
+
+// SDR fora do ar (chave ou conta da API com problema): o lead recebe na
+// hora o fluxo antigo, com o link da Itera e a Elaine, sem "travou".
+export function saidaForaDoAr(turnos: Turno[]): SaidaSdr {
+  const msg1 = "vou chamar a Elaine, do time do Cohen\nela te responde aqui mesmo";
+  const msg2 =
+    "enquanto isso, o link pra abrir sua conta com os beneficios do Cohen:\nhttps://iterainvestimentos.com.br/cohen";
+  return {
+    resposta1: msg1,
+    resposta2: msg2,
+    encerrar: "sim",
+    transbordo: "sim",
+    motivo:
+      "SDR fora do ar (chave ou conta da API do Claude). Atender este lead e avisar o Rodrigo.",
+    etapa: "FORA_DO_AR",
+    historico: gravarHistorico([...turnos, { r: "a", t: `${msg1}\n${msg2}` }]),
+    repetir: "nao",
+  };
+}
+
 // Follow-up que falhou: manda um lembrete genérico em vez de nada.
 export function saidaFollowupPadrao(turnos: Turno[]): SaidaSdr {
   const texto = "passando so pra nao deixar minha msg perdida aqui 😅\nficou alguma duvida?";
