@@ -197,6 +197,21 @@ export function saidaEspera(turnos: Turno[]): SaidaSdr {
   };
 }
 
+// Quantas respostas do lead o SDR atende antes de passar para a Elaine.
+// Padrão 2; dá para mudar na Vercel com SDR_MAX_TROCAS.
+function maxTrocas(): number {
+  const n = Number.parseInt(process.env.SDR_MAX_TROCAS ?? "", 10);
+  return Number.isFinite(n) && n > 0 ? n : 2;
+}
+
+// Conta as mensagens do lead na conversa. O "ITERA" que abre não conta,
+// e o fluxo ITERA do ManyChat zera o histórico a cada recomeço.
+export function trocasDoLead(turnos: Turno[]): number {
+  return turnos.filter((t) => t.r === "u" && t.t.trim().toUpperCase() !== "ITERA").length;
+}
+
+const AVISO_PASSAR = `[AVISO DO SISTEMA, não é o lead] Esta é a sua última resposta: a Elaine, do time do Cohen, assume a conversa agora. Em no máximo 2 mensagens curtas: responda ao que o lead acabou de dizer, mande o link https://iterainvestimentos.com.br/cohen se ainda não mandou e fizer sentido, e diga que a Elaine vai continuar com ele aqui mesmo no direct. Não faça nova pergunta. Se ele pediu para parar ou já abriu a conta, só responda curto. Em "motivo", escreva para a Elaine um resumo do lead em uma linha: se tem conta na XP Investimentos, se tem assessor, o que opera ou quer e o que falta para abrir a conta.`;
+
 export async function responder(
   client: Anthropic,
   promptBase: string,
@@ -204,10 +219,16 @@ export async function responder(
   nome: string,
   followup = "",
 ): Promise<SaidaSdr> {
-  // No follow-up, o aviso vai só para esta chamada: não entra no histórico.
+  // Depois de MAX_TROCAS respostas do lead, o SDR passa para a Elaine.
+  const passarAgora = !followup && trocasDoLead(turnos) >= maxTrocas();
+  // Os avisos vão só para esta chamada: não entram no histórico.
   const mensagensApi = montarMensagens(turnos, nome);
-  if (followup) {
-    const aviso = `[AVISO DO SISTEMA, não é o lead] O lead não respondeu há ${followup}. Escreva o follow-up.`;
+  const aviso = followup
+    ? `[AVISO DO SISTEMA, não é o lead] O lead não respondeu há ${followup}. Escreva o follow-up.`
+    : passarAgora
+      ? AVISO_PASSAR
+      : "";
+  if (aviso) {
     const ultima = mensagensApi[mensagensApi.length - 1];
     if (ultima?.role === "user") ultima.content = `${ultima.content}\n${aviso}`;
     else mensagensApi.push({ role: "user", content: aviso });
@@ -261,6 +282,14 @@ export async function responder(
     .filter(Boolean)
     .slice(0, 2);
   if (!mensagens.length) throw new Error("resposta vazia");
+
+  // Na troca final, a Elaine assume (só não assume se o lead pediu para
+  // parar ou já abriu a conta).
+  if (passarAgora && !["OPT_OUT", "CONTA_ABERTA"].includes(dados.etapa)) {
+    dados.transbordo = true;
+    dados.etapa = "TRANSBORDO";
+    if (!dados.motivo?.trim()) dados.motivo = "lead conversou com o SDR, seguir a conversa";
+  }
 
   return {
     resposta1: mensagens[0],
