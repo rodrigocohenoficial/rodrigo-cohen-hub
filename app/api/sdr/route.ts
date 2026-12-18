@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { NextRequest } from "next/server";
 import {
+  type Canal,
   erroPermanente,
   lerHistorico,
   responder,
@@ -11,8 +12,11 @@ import {
 } from "@/lib/sdr";
 
 // Chamado pelo ManyChat (passo "External Request") a cada mensagem do lead
-// no fluxo ITERA do Instagram. Variáveis na Vercel:
-// ANTHROPIC_API_KEY, SDR_TOKEN, SDR_PROMPT e, opcionais, SDR_MODEL e SDR_NOME.
+// no Instagram (fluxo ITERA) ou no WhatsApp. Variáveis na Vercel:
+// ANTHROPIC_API_KEY, SDR_TOKEN, SDR_PROMPT e, opcionais, SDR_MODEL, SDR_NOME,
+// SDR_MAX_TROCAS e SDR_ELAINE_WHATSAPP.
+// Corpo: historico, nome, mensagem e, opcionais, followup, canal
+// ("whatsapp"; o padrão é Instagram) e origem (lista do disparo ativo).
 
 export const maxDuration = 15;
 
@@ -28,7 +32,16 @@ function lerCorpo(bruto: string): Record<string, unknown> | null {
     const mensagem = bruto.match(/"mensagem"\s*:\s*"([\s\S]*)"\s*}\s*$/)?.[1];
     if (mensagem === undefined) return null;
     const followup = bruto.match(/"followup"\s*:\s*"([^"]*)"/)?.[1];
-    return { mensagem: mensagem.replace(/\\n/g, "\n"), historico, nome, followup };
+    const canal = bruto.match(/"canal"\s*:\s*"([^"]*)"/)?.[1];
+    const origem = bruto.match(/"origem"\s*:\s*"([^"]*)"/)?.[1];
+    return {
+      mensagem: mensagem.replace(/\\n/g, "\n"),
+      historico,
+      nome,
+      followup,
+      canal,
+      origem,
+    };
   }
 }
 
@@ -38,14 +51,17 @@ export async function POST(request: NextRequest) {
     return Response.json({ ok: false }, { status: 401 });
   }
 
+  const corpo = lerCorpo(await request.text());
+  if (!corpo) return Response.json({ ok: false }, { status: 400 });
+  const canal: Canal = corpo.canal === "whatsapp" ? "whatsapp" : "instagram";
+  const origem =
+    typeof corpo.origem === "string" ? corpo.origem.trim().slice(0, 40) : "";
+
   const promptBase = process.env.SDR_PROMPT;
   if (!promptBase || !process.env.ANTHROPIC_API_KEY) {
     console.error("[sdr] ALERTA: SDR_PROMPT ou ANTHROPIC_API_KEY ausente");
-    return Response.json(saidaForaDoAr([]));
+    return Response.json(saidaForaDoAr([], canal));
   }
-
-  const corpo = lerCorpo(await request.text());
-  if (!corpo) return Response.json({ ok: false }, { status: 400 });
 
   const mensagem =
     typeof corpo.mensagem === "string" ? corpo.mensagem.trim().slice(0, 2000) : "";
@@ -63,8 +79,16 @@ export async function POST(request: NextRequest) {
   if (!turnos.length) turnos.push({ r: "u", t: "ITERA" });
 
   try {
-    const saida = await responder(new Anthropic(), promptBase, turnos, nome, followup);
-    console.log("[sdr]", saida.etapa, saida.transbordo === "sim" ? saida.motivo : "");
+    const saida = await responder(
+      new Anthropic(),
+      promptBase,
+      turnos,
+      nome,
+      followup,
+      canal,
+      origem,
+    );
+    console.log("[sdr]", canal, saida.etapa, saida.transbordo === "sim" ? saida.motivo : "");
     return Response.json(saida);
   } catch (err) {
     console.error("[sdr] falha", jaFalhou ? "(2a vez)" : "", err);
@@ -72,10 +96,12 @@ export async function POST(request: NextRequest) {
     // Chave inválida, sem crédito etc.: tentar de novo não adianta.
     if (erroPermanente(err)) {
       console.error("[sdr] ALERTA: SDR fora do ar, lead passado para a Elaine");
-      return Response.json(saidaForaDoAr(turnos));
+      return Response.json(saidaForaDoAr(turnos, canal));
     }
     if (jaFalhou) {
-      return Response.json(saidaTransbordo(turnos, "o SDR não respondeu a tempo"));
+      return Response.json(
+        saidaTransbordo(turnos, "o SDR não respondeu a tempo", canal),
+      );
     }
     return Response.json(saidaEspera(turnos));
   }
