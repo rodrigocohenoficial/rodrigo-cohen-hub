@@ -48,7 +48,18 @@ const MAX_CHARS_HISTORICO = 3000;
 // de ambiente SDR_PROMPT (o repositório é público).
 // SDR_NOME (opcional) dá um nome ao assistente. Ele se apresenta como
 // "assistente do time do Cohen" e confirma que é IA se o lead perguntar.
+// Correções que valem nos dois canais e têm prioridade sobre o roteiro.
+const CORRECOES = `
+
+## Correções (valem acima do roteiro)
+
+- Subconta: explique sempre assim: a conta original do lead continua com o assessor dele, e a subconta fica com a Itera (abre com um push no app da XP Investimentos). Nunca diga que ele opera com a Itera pela conta original nem que "fica com seu assessor e opera com a Itera".`;
+
 function modoCanal(canal: Canal, nome: string, origem: string): string {
+  return modoDoCanal(canal, nome, origem) + CORRECOES;
+}
+
+function modoDoCanal(canal: Canal, nome: string, origem: string): string {
   const quem = nome
     ? `Seu nome é ${nome}, assistente do time do Cohen. Na sua primeira resposta da conversa, apresente-se assim em poucas palavras (ex.: "aqui é ${nome}, assistente do time do Cohen").`
     : 'Você é o assistente do time do Cohen. Na sua primeira resposta da conversa, apresente-se assim em poucas palavras (ex.: "aqui é o assistente do time do Cohen").';
