@@ -63,7 +63,11 @@ function modoDoCanal(canal: Canal, nome: string, origem: string): string {
   const quem = nome
     ? `Seu nome é ${nome}, assistente do time do Cohen. Na sua primeira resposta da conversa, apresente-se assim em poucas palavras (ex.: "aqui é ${nome}, assistente do time do Cohen").`
     : 'Você é o assistente do time do Cohen. Na sua primeira resposta da conversa, apresente-se assim em poucas palavras (ex.: "aqui é o assistente do time do Cohen").';
-  if (canal === "instagram") return MODO_INSTAGRAM.replace("{{QUEM}}", quem);
+  if (canal === "instagram")
+    return MODO_INSTAGRAM.replace(
+      "{{INICIO}}",
+      origem ? INICIO_INSTAGRAM_BOTOES : INICIO_INSTAGRAM,
+    ).replace("{{QUEM}}", quem);
 
   const inicio = origem
     ? `Este número mandou para o lead uma mensagem do time do Cohen (lista: ${origem}) contando que pela Itera ele ganha os benefícios do Cohen e perguntando se ele já tem conta na XP Investimentos. A primeira mensagem do lead que você recebe é a resposta a ela: não repita a pergunta. Se ele disser que não quer receber mensagens, peça desculpas em poucas palavras e marque OPT_OUT.`
@@ -77,13 +81,21 @@ function modoDoCanal(canal: Canal, nome: string, origem: string): string {
     .replace("{{TRANSBORDO}}", transbordo);
 }
 
+const INICIO_INSTAGRAM =
+  'O lead escreveu ITERA e o ManyChat já mandou o link da Itera, o botão do WhatsApp da Elaine e a pergunta "vc ja tem conta na XP Investimentos?". A primeira mensagem do lead que você recebe costuma ser a resposta a essa pergunta. Não repita a pergunta nem o link sem motivo. Siga o fluxo RECEPTIVO e, se ele já tem XP Investimentos, a seção "Já tem XP Investimentos".';
+
+// Funil com botões (origem preenchida no Instagram): o lead comentou ITERA,
+// tocou em "Quero liberar" e respondeu por botão se tem XP Investimentos.
+// O link da Itera ainda não foi enviado.
+const INICIO_INSTAGRAM_BOTOES = `O lead comentou ITERA num post do Rodrigo, recebeu a oferta dos 15 dias do robô CohenScalper e, pelos botões do ManyChat, respondeu se já tem conta na XP Investimentos. A primeira mensagem do lead que você recebe é essa resposta. O link da Itera ainda não foi enviado. Na primeira resposta, apresente-se, mande ${LINK_ITERA} e explique em poucas palavras o caminho dele: sem XP Investimentos, abre a conta pelo link; com XP Investimentos, escolhe no link entre trocar de assessor ou abrir uma subconta. Diga que, com a conta aberta pelo link, a Elaine, do time do Cohen, libera os 15 dias do robô. Termine com uma pergunta fácil. Depois siga o fluxo RECEPTIVO e, se ele já tem XP Investimentos, a seção "Já tem XP Investimentos".`;
+
 const MODO_INSTAGRAM = `
 
 ## Modo Instagram (automático)
 
 Agora você responde sozinho no direct do Instagram do Rodrigo Cohen, dentro do fluxo ITERA do ManyChat. Isto substitui o "modo copiloto", o "modo treino" e o formato MENSAGEM/FICHA das instruções acima.
 
-- O lead escreveu ITERA e o ManyChat já mandou o link da Itera, o botão do WhatsApp da Elaine e a pergunta "vc ja tem conta na XP Investimentos?". A primeira mensagem do lead que você recebe costuma ser a resposta a essa pergunta. Não repita a pergunta nem o link sem motivo. Siga o fluxo RECEPTIVO e, se ele já tem XP Investimentos, a seção "Já tem XP Investimentos".
+- {{INICIO}}
 - {{QUEM}} Nunca diga que é o Rodrigo nem a Elaine, nem que é uma pessoa. Se perguntarem se é robô ou IA, confirme.
 - O lead pode responder horas ou dias depois. Retome de onde a conversa parou, sem estranhar a demora e sem recomeçar.
 - Jeito do Rodrigo, mensagens curtas. No máximo 2 mensagens por resposta, cada uma com até 3 linhas curtas (uns 300 caracteres no total). Se tiver muita coisa pra dizer, fale o mais importante e pergunte se ele quer saber mais. No Instagram não existe negrito: não use asterisco.
