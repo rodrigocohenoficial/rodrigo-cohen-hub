@@ -92,7 +92,7 @@ export default function SiteLayout({
                   <a href="https://wa.me/5521996730588" target="_blank" rel="noopener noreferrer" className="hover:text-evergreen transition-colors">WhatsApp comercial</a>
                 </li>
                 <li>
-                  <a href="mailto:cohen@rodrigocohen.com.br" className="hover:text-evergreen transition-colors">cohen@rodrigocohen.com.br</a>
+                  <a href="mailto:cohen@rodrigocohen.com.br" className="[overflow-wrap:anywhere] hover:text-evergreen transition-colors">cohen@rodrigocohen.com.br</a>
                 </li>
                 <li>
                   <Link href="/contato" className="hover:text-evergreen transition-colors">Página de contato</Link>

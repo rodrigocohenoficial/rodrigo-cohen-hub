@@ -120,3 +120,30 @@ export function howToSchema(tool: {
     })),
   };
 }
+
+export function courseSchema(curso: {
+  name: string;
+  description: string;
+  url: string;
+  modulos: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: curso.name,
+    description: curso.description,
+    url: `${SITE_URL}${curso.url}`,
+    inLanguage: "pt-BR",
+    educationalLevel: "Beginner",
+    isAccessibleForFree: true,
+    provider: { "@type": "Organization", name: "Rodrigo Cohen", url: SITE_URL },
+    author: authorSchema(),
+    offers: { "@type": "Offer", price: 0, priceCurrency: "BRL", category: "Free" },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      courseWorkload: "PT2H",
+    },
+    syllabusSections: curso.modulos.map((name) => ({ "@type": "Syllabus", name })),
+  };
+}

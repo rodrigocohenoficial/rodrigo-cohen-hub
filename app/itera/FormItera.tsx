@@ -5,7 +5,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 
 const ITERA_URL = "https://iterainvestimentos.com.br/cohen";
 
-function mascararWhatsapp(valor: string) {
+export function mascararWhatsapp(valor: string) {
   const d = valor.replace(/\D/g, "").slice(0, 11);
   if (d.length === 0) return "";
   if (d.length <= 2) return `(${d}`;
