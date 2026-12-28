@@ -143,9 +143,9 @@ export const CONTEUDO: Record<
         </ul>
         <h2>Onde eu te recomendo abrir</h2>
         <p>
-          Na <strong>Itera Investimentos</strong>, ligada à XP Investimentos. E
-          vou ser transparente: <strong>eu sou sócio da Itera</strong>. Indico a
-          casa em que coloquei o meu nome, e ganho quando você abre conta por lá.
+          Na <strong>Itera Investimentos</strong>, ligada à XP Investimentos.{" "}
+          <strong>Eu sou sócio da Itera</strong>: indico a casa em que coloquei o
+          meu nome.
         </p>
         <p>
           Abrindo pelo meu link, você também pode usar o TNT, a plataforma do
