@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
+import Link from "next/link";
 import CampoWhatsapp from "@/components/CampoWhatsapp";
-import { linkElaine } from "@/lib/curso";
+import { INTERMEDIARIO_URL, linkElaine } from "@/lib/curso";
 import { erroWhatsapp } from "@/lib/telefone";
 
 const CAMPO =
@@ -14,7 +15,7 @@ const MARCA =
   "flex gap-3 items-start text-[14.5px] text-muted leading-snug cursor-pointer";
 const CAIXA = "mt-0.5 w-[18px] h-[18px] shrink-0 accent-evergreen";
 
-// Pedido de acesso ao Intermediário 1. Vai pra planilha que a Elaine confere.
+// Pedido de acesso ao Intermediário 1. A Elaine confere e libera.
 export default function FormIntermediario() {
   const id = useId();
   const [nome, setNome] = useState("");
@@ -37,25 +38,24 @@ export default function FormIntermediario() {
     const erroNumero = erroWhatsapp(whatsapp);
     if (erroNumero) return setErro(erroNumero);
     if (conta.length < 4) return setErro("Escreva o número da sua conta. São só números.");
-    if (!operou) return setErro("Falta o primeiro trade. Quando fizer, volte aqui e peça o acesso.");
+    if (!operou) return setErro("Falta o primeiro trade em conta real. Treine na simulação, sem pressa, e volte aqui quando fizer.");
     if (!aceite) return setErro("Marque a autorização pra continuar.");
 
     const empresa = new FormData(e.currentTarget).get("empresa");
     setEnviando(true);
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch("/api/curso/pedido", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           nome,
           whatsapp,
+          conta,
+          operou,
           aceite,
           empresa,
-          origem: "site",
-          campanha: "liberar-intermediario-1",
-          conteudo: `conta ${conta} | disse que já fez 1 trade`,
         }),
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(15000),
       });
       if (!res.ok) throw new Error(String(res.status));
       setPronto(true);
@@ -70,8 +70,8 @@ export default function FormIntermediario() {
       <div role="status">
         <h3 className={TITULO}>Pedido recebido.</h3>
         <p className="text-[16px] text-muted mt-3 mb-6">
-          A Elaine vai conferir a sua conta e o seu primeiro trade. Quer adiantar? Mande um oi pra
-          ela agora.
+          A Elaine vai conferir a sua conta e o seu primeiro trade. Quando ela liberar, o seu acesso
+          chega neste WhatsApp. Quer adiantar? Mande um oi pra ela agora.
         </p>
         <a
           href={zap}
@@ -88,7 +88,13 @@ export default function FormIntermediario() {
   return (
     <>
       <h3 className={TITULO}>Já fez os dois primeiros passos?</h3>
-      <p className="text-[16px] text-muted mt-3 mb-6">Peça aqui o seu acesso ao Intermediário 1.</p>
+      <p className="text-[16px] text-muted mt-3 mb-6">
+        Peça aqui o seu acesso ao Intermediário 1. Já foi liberado?{" "}
+        <Link href={INTERMEDIARIO_URL} className="text-evergreen underline underline-offset-2">
+          Entre com o seu WhatsApp
+        </Link>
+        .
+      </p>
       <form onSubmit={enviar} noValidate className="space-y-4">
         <div>
           <label htmlFor={`${id}-nome`} className="block text-[14px] font-medium text-ink mb-1.5">
@@ -145,7 +151,7 @@ export default function FormIntermediario() {
             }}
             className={CAIXA}
           />
-          <span>Já fiz pelo menos 1 trade.</span>
+          <span>Já fiz pelo menos 1 trade em conta real.</span>
         </label>
         <label className={MARCA}>
           <input

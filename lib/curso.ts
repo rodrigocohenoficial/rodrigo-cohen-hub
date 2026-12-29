@@ -253,3 +253,99 @@ export function tempo(segundos: number) {
 export const MINUTOS_TOTAIS = Math.round(
   AULAS.reduce((soma, a) => soma + a.segundos, 0) / 60,
 );
+
+// ---------- Intermediário 1 ----------
+// Abre só pra quem a Elaine liberou. Os códigos dos vídeos não ficam aqui,
+// porque este repositório é público: veja lib/intermediario.ts.
+export const INTERMEDIARIO_URL = `${CURSO_URL}/intermediario`;
+
+export const INTERMEDIARIO_NOME = "O Simples que Dá Certo";
+
+export interface AulaInter {
+  numero: number;
+  titulo: string;
+  resumo: string;
+  segundos: number;
+}
+
+export const INTERMEDIARIO: { titulo: string; aulas: AulaInter[] }[] = [
+  {
+    titulo: "Leia o mercado como gente grande",
+    aulas: [
+      {
+        numero: 1,
+        titulo: "Comece o dia na frente",
+        resumo: "O mapa que eu monto antes de o mercado abrir. Leva 5 minutos.",
+        segundos: 72,
+      },
+      {
+        numero: 2,
+        titulo: "Os dias que valem o seu clique",
+        resumo: "Como reconhecer o dia em que o mercado escolheu um lado.",
+        segundos: 74,
+      },
+      {
+        numero: 3,
+        titulo: "Dois gráficos a seu favor",
+        resumo: "O de 5 minutos mostra a direção. O de 2 mostra a entrada.",
+        segundos: 69,
+      },
+    ],
+  },
+  {
+    titulo: "Duas entradas pra chamar de suas",
+    aulas: [
+      {
+        numero: 4,
+        titulo: "As duas linhas que eu não tiro da tela",
+        resumo: "Médias de 8 e de 20: o que cada uma conta e como colocar na tela.",
+        segundos: 73,
+      },
+      {
+        numero: 5,
+        titulo: "Compre no recuo: a entrada que eu uso de verdade",
+        resumo: "Direção, recuo, gatilho e saídas. São 4 passos, do primeiro olhar até o fim do trade.",
+        segundos: 97,
+      },
+      {
+        numero: 6,
+        titulo: "VWAP: a linha que os grandes olham",
+        resumo: "O preço médio do dia numa linha só, e como ler o lado dela.",
+        segundos: 64,
+      },
+      {
+        numero: 7,
+        titulo: "A sua segunda entrada: o retorno na VWAP",
+        resumo: "A mesma lógica do recuo, agora com a VWAP.",
+        segundos: 112,
+      },
+    ],
+  },
+  {
+    titulo: "Faça cada trade valer mais",
+    aulas: [
+      {
+        numero: 8,
+        titulo: "A conta que vira o jogo",
+        resumo: "Quanto arrisca e quanto busca, em 10 segundos, antes do clique.",
+        segundos: 67,
+      },
+      {
+        numero: 9,
+        titulo: "Ganho no bolso e trade correndo",
+        resumo: "Uma parte do ganho no bolso e o resto trabalhando.",
+        segundos: 78,
+      },
+      {
+        numero: 10,
+        titulo: "O seu placar de trader",
+        resumo: "Os 3 números que mostram como você está indo.",
+        segundos: 81,
+      },
+    ],
+  },
+];
+
+export const AULAS_INTER = INTERMEDIARIO.flatMap((m) => m.aulas);
+
+export const MINUTOS_INTER = Math.round(AULAS_INTER.reduce((t, a) => t + a.segundos, 0) / 60);
