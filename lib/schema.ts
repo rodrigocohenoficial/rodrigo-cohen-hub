@@ -126,6 +126,7 @@ export function courseSchema(curso: {
   description: string;
   url: string;
   modulos: string[];
+  minutos: number;
 }) {
   return {
     "@context": "https://schema.org",
@@ -142,7 +143,7 @@ export function courseSchema(curso: {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "Online",
-      courseWorkload: "PT2H",
+      courseWorkload: `PT${curso.minutos}M`,
     },
     syllabusSections: curso.modulos.map((name) => ({ "@type": "Syllabus", name })),
   };

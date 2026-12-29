@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { mascararWhatsapp } from "@/app/itera/FormItera";
-import { liberar, useLiberado } from "./acesso";
+import { liberar } from "./acesso";
 
 const CAMPO =
   "w-full py-3.5 px-4 rounded-lg border border-line bg-white text-[16px] text-ink placeholder:text-[#9C978A] focus:border-evergreen focus:outline-none";
@@ -14,14 +13,19 @@ const BOTAO =
 export default function FormCurso({
   titulo,
   texto,
-  hrefDepois,
+  inicio = 1,
+  nivel,
+  aoLiberar,
 }: {
   titulo: string;
   texto: string;
-  // Pra onde a pessoa vai depois do cadastro
-  hrefDepois: string;
+  // Aula em que a pessoa deve começar
+  inicio?: number;
+  // Resultado das perguntas de nível. Vai junto com o lead.
+  nivel?: string;
+  aoLiberar?: () => void;
 }) {
-  const liberado = useLiberado();
+  const id = useId();
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [aceite, setAceite] = useState(false);
@@ -52,7 +56,9 @@ export default function FormCurso({
           empresa,
           origem: params.get("utm_source") ?? "site",
           campanha: params.get("utm_campaign") ?? "curso-day-trade",
-          conteudo: params.get("utm_content") ?? "",
+          conteudo: [params.get("utm_content"), nivel && `nivel: ${nivel}`]
+            .filter(Boolean)
+            .join(" | "),
         }),
         signal: AbortSignal.timeout(6000),
       });
@@ -61,24 +67,8 @@ export default function FormCurso({
     }
 
     setEnviando(false);
-    liberar();
-  }
-
-  if (liberado) {
-    return (
-      <div role="status">
-        <h2 className="font-serif font-semibold text-evergreen text-[26px] leading-[1.15] mb-3">
-          Suas aulas estão liberadas.
-        </h2>
-        <p className="text-[16px] text-muted mb-6">
-          O próximo passo é a sua porta de entrada no mercado.
-        </p>
-        <Link href={hrefDepois} className={BOTAO}>
-          Ir pra próxima aula
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </div>
-    );
+    liberar(inicio);
+    aoLiberar?.();
   }
 
   return (
@@ -90,11 +80,11 @@ export default function FormCurso({
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
-          <label htmlFor="nome" className="block text-[14px] font-medium text-ink mb-1.5">
+          <label htmlFor={`${id}-nome`} className="block text-[14px] font-medium text-ink mb-1.5">
             Nome
           </label>
           <input
-            id="nome"
+            id={`${id}-nome`}
             type="text"
             autoComplete="name"
             value={nome}
@@ -104,11 +94,11 @@ export default function FormCurso({
           />
         </div>
         <div>
-          <label htmlFor="whatsapp" className="block text-[14px] font-medium text-ink mb-1.5">
+          <label htmlFor={`${id}-whatsapp`} className="block text-[14px] font-medium text-ink mb-1.5">
             WhatsApp
           </label>
           <input
-            id="whatsapp"
+            id={`${id}-whatsapp`}
             type="tel"
             inputMode="tel"
             autoComplete="tel-national"

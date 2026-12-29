@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AuthorBox from "@/components/AuthorBox";
-import Breadcrumb from "@/components/Breadcrumb";
 import FAQ from "@/components/FAQ";
 import RespostaRapida from "@/components/RespostaRapida";
-import { AULAS, CURSO_NO_AR, CURSO_URL, cursoVisivel, getAula } from "@/lib/curso";
-import FormCurso from "../FormCurso";
-import Porteira from "../Porteira";
+import { AULAS, CURSO_NO_AR, CURSO_URL, MODULOS, cursoVisivel, getAula } from "@/lib/curso";
+import { breadcrumbSchema } from "@/lib/schema";
+import Player from "../Player";
+import { BotaoConcluir, ListaDeAulas } from "../Trilha";
 import { CONTEUDO } from "./conteudo";
 
 interface PageProps {
@@ -17,7 +17,7 @@ interface PageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return AULAS.filter((a) => a.slug).map((a) => ({ aula: a.slug }));
+  return AULAS.map((a) => ({ aula: a.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -32,80 +32,64 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+// O vídeo pede cadastro. O texto fica aberto pra busca e pras IAs lerem.
 export default async function AulaPage({ params }: PageProps) {
   const { aula: slug } = await params;
   const aula = getAula(slug);
   const conteudo = CONTEUDO[slug];
   if (!cursoVisivel || !aula || !conteudo) notFound();
 
-  const proxima = AULAS.find((a) => a.numero === aula.numero + 1);
-  const hrefProxima = proxima?.slug ? `${CURSO_URL}/${proxima.slug}` : CURSO_URL;
-
-  const corpo = (
-    <>
-      {aula.video && (
-        <figure className="my-8">
-          <video
-            src={aula.video}
-            controls
-            playsInline
-            preload="metadata"
-            className="w-full aspect-video rounded-xl bg-evergreen"
-          />
-          <figcaption className="text-[13px] text-muted mt-2">
-            Voz e imagem geradas por inteligência artificial, com autorização e
-            revisão de Rodrigo Cohen.
-          </figcaption>
-        </figure>
-      )}
-      <div className="art-body">{conteudo.corpo}</div>
-      <FAQ items={conteudo.faq} />
-    </>
-  );
+  const modulo = MODULOS.findIndex((m) => m.aulas.includes(aula)) + 1;
 
   return (
-    <article className="max-w-[720px] mx-auto px-7 py-12">
-      <Breadcrumb
-        items={[
-          { name: "Início", href: "/" },
-          { name: "Curso de day trade", href: CURSO_URL },
-          { name: `Aula ${aula.numero}`, href: `${CURSO_URL}/${slug}` },
-        ]}
+    <div className="scroll-mt-24 max-w-[1240px] mx-auto px-5 sm:px-7 pt-6 pb-16 grid gap-10 lg:grid-cols-[1fr_340px] items-start">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbSchema([
+              { name: "Início", href: "/" },
+              { name: "Curso de day trade", href: CURSO_URL },
+              { name: `Aula ${aula.numero}`, href: `${CURSO_URL}/${slug}` },
+            ])
+          ),
+        }}
       />
-      <span className="text-[12px] tracking-[0.16em] uppercase font-semibold text-brass">
-        Aula {aula.numero} de {AULAS.length}
-      </span>
-      <h1 className="font-serif font-semibold text-evergreen text-[clamp(30px,4.4vw,46px)] leading-[1.08] tracking-[-0.015em] mt-2.5">
-        {aula.titulo}
-      </h1>
-      <RespostaRapida texto={conteudo.respostaRapida} />
+      <article className="min-w-0">
+        <Link
+          href={CURSO_URL}
+          className="inline-block mb-4 text-[14.5px] font-medium text-muted hover:text-evergreen"
+        >
+          &larr; Curso de day trade
+        </Link>
+        <Player key={aula.numero} aula={aula} />
 
-      {aula.aberta ? (
-        <>
-          {corpo}
-          <div className="bg-paper border border-line rounded-[20px] p-7 sm:p-8 my-10">
-            <FormCurso
-              titulo="Continue pra aula 2"
-              texto="Deixe seu nome e WhatsApp e libere o curso inteiro, de graça."
-              hrefDepois={hrefProxima}
-            />
+        <div className="mt-6 flex flex-wrap items-start justify-between gap-5">
+          <div className="max-w-[620px]">
+            <p className="text-[15px] font-medium text-[#8A6428]">
+              Aula {aula.numero} de {AULAS.length}, módulo {modulo}
+            </p>
+            <h1 className="font-serif font-semibold text-evergreen text-[clamp(28px,3.8vw,42px)] leading-[1.1] tracking-[-0.015em] mt-1.5 text-balance">
+              {aula.titulo}
+            </h1>
           </div>
-        </>
-      ) : (
-        <Porteira hrefDepois={hrefProxima}>{corpo}</Porteira>
-      )}
+          <BotaoConcluir aula={aula} />
+        </div>
 
-      <p className="text-[13.5px] text-muted my-8">
-        Conteúdo educativo, sem recomendação de compra ou venda. Day trade tem
-        risco. Resultado passado não garante resultado futuro.
-      </p>
-      <AuthorBox />
-      <Link
-        href={CURSO_URL}
-        className="inline-block mt-8 text-[14.5px] font-semibold text-brass hover:text-evergreen"
-      >
-        &larr; Ver todas as aulas
-      </Link>
-    </article>
+        <div className="max-w-[720px]">
+          <RespostaRapida texto={conteudo.respostaRapida} />
+          <div className="art-body">{conteudo.corpo}</div>
+          <FAQ items={conteudo.faq} />
+          <p className="text-[13.5px] text-muted my-8">
+            Conteúdo educativo, sem recomendação de compra ou venda. Day trade tem risco. Resultado
+            passado não garante resultado futuro.
+          </p>
+          <AuthorBox />
+        </div>
+      </article>
+      <aside className="lg:sticky lg:top-[88px]">
+        <ListaDeAulas atual={aula.numero} />
+      </aside>
+    </div>
   );
 }

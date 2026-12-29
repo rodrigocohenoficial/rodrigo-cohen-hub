@@ -73,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Curso gratuito
   const cursoPages: MetadataRoute.Sitemap = CURSO_NO_AR
-    ? [CURSO_URL, ...AULAS.filter((a) => a.slug).map((a) => `${CURSO_URL}/${a.slug}`)].map(
+    ? [CURSO_URL, ...AULAS.map((a) => `${CURSO_URL}/${a.slug}`)].map(
         (caminho) => ({
           url: `${SITE_URL}${caminho}`,
           lastModified: now,

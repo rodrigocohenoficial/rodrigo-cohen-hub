@@ -6,6 +6,6 @@ export const contentType = "image/png";
 export default function OGImage() {
   return imagemOG({
     eyebrow: "Curso gratuito de day trade",
-    title: "Do Zero ao Primeiro Trade",
+    title: "Day Trade do Zero: do primeiro gráfico ao primeiro trade",
   });
 }
