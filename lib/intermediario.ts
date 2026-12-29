@@ -22,7 +22,11 @@ export const COOKIE_OPCOES = {
 // Resposta do painel. Vira null quando ele não responde ou não está ligado.
 type Resposta = Record<string, unknown> | null;
 
-async function chamar(caminho: string, corpo?: Record<string, string>): Promise<Resposta> {
+async function chamar(
+  caminho: string,
+  corpo?: Record<string, string>,
+  esperaMs = 9000,
+): Promise<Resposta> {
   const ip = await ipDoAluno();
   const segredo = process.env.CURSO_SEGREDO;
   if (!segredo) {
@@ -40,7 +44,7 @@ async function chamar(caminho: string, corpo?: Record<string, string>): Promise<
       },
       body: corpo ? JSON.stringify({ curso: CURSO, ip, ...corpo }) : undefined,
       cache: "no-store",
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(esperaMs),
     });
     const dados = await res.json();
     if (res.status === 401 || res.status >= 500 || typeof dados?.ok !== "boolean") {
@@ -60,7 +64,8 @@ async function ipDoAluno() {
 }
 
 export function avisarPedido(pedido: { nome: string; telefone: string; conta: string }) {
-  return chamar("pedido", pedido);
+  // Antes de responder, o painel relê a planilha da Itera, o que pode levar uns segundos
+  return chamar("pedido", pedido, 16000);
 }
 
 export function pedirCodigo(telefone: string) {

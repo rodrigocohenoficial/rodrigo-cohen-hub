@@ -15,7 +15,8 @@ const MARCA =
   "flex gap-3 items-start text-[14.5px] text-muted leading-snug cursor-pointer";
 const CAIXA = "mt-0.5 w-[18px] h-[18px] shrink-0 accent-evergreen";
 
-// Pedido de acesso ao Intermediário 1. A Elaine confere e libera.
+// Pedido de acesso ao Intermediário 1. Sai na hora quando a Itera já informou a
+// primeira operação da conta. Se não, a Elaine confere e libera.
 export default function FormIntermediario() {
   const id = useId();
   const [nome, setNome] = useState("");
@@ -26,6 +27,7 @@ export default function FormIntermediario() {
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [pronto, setPronto] = useState(false);
+  const [liberado, setLiberado] = useState(false);
 
   const zap = linkElaine(
     `Oi, Elaine! ${nome.trim() ? `Aqui é ${nome.trim()}. ` : ""}Quero liberar o Intermediário 1 do curso do Cohen.${pronto ? " Já preenchi o pedido no site." : ""}`,
@@ -55,14 +57,33 @@ export default function FormIntermediario() {
           aceite,
           empresa,
         }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(20000),
       });
       if (!res.ok) throw new Error(String(res.status));
+      setLiberado((await res.json()).liberado === true);
       setPronto(true);
     } catch {
       setErro("O pedido não foi enviado. Tente de novo ou chame a Elaine no botão verde.");
     }
     setEnviando(false);
+  }
+
+  if (liberado) {
+    return (
+      <div role="status">
+        <h3 className={TITULO}>Acesso liberado!</h3>
+        <p className="text-[16px] text-muted mt-3 mb-6">
+          A sua conta e o seu primeiro trade já estão confirmados. O link das aulas foi pro seu
+          WhatsApp. Se preferir, entre por aqui com o seu número.
+        </p>
+        <Link
+          href={INTERMEDIARIO_URL}
+          className={`${BOTAO} bg-evergreen text-bone hover:bg-evergreen-700`}
+        >
+          Ir pras aulas
+        </Link>
+      </div>
+    );
   }
 
   if (pronto) {
@@ -189,7 +210,7 @@ export default function FormIntermediario() {
           disabled={enviando}
           className={`${BOTAO} bg-evergreen text-bone hover:bg-evergreen-700 disabled:opacity-70`}
         >
-          {enviando ? "Um instante..." : "Pedir meu acesso"}
+          {enviando ? "Conferindo a sua conta..." : "Pedir meu acesso"}
         </button>
         <a
           href={zap}

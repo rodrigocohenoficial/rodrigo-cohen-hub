@@ -326,7 +326,7 @@ export default function CursoPage() {
                   ],
                   [
                     "Peça o seu acesso",
-                    "A Elaine confere e o acesso chega no seu WhatsApp. Depois, você entra com o seu número.",
+                    "A gente confere e o acesso chega no seu WhatsApp. Depois, você entra com o seu número.",
                   ],
                 ].map(([titulo, texto], i) => (
                   <li key={titulo} className="grid grid-cols-[30px_1fr] gap-3">

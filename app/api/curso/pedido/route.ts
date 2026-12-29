@@ -35,5 +35,5 @@ export async function POST(request: NextRequest) {
     avisarPedido({ nome, telefone: whatsapp, conta }),
   ]);
   const ok = planilha === 200 || painel?.ok === true;
-  return Response.json({ ok }, { status: ok ? 200 : 502 });
+  return Response.json({ ok, liberado: painel?.liberado === true }, { status: ok ? 200 : 502 });
 }
