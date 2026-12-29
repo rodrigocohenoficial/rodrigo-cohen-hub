@@ -1,7 +1,7 @@
 // Curso gratuito "Day Trade do Zero" (/curso-day-trade).
 // Enquanto CURSO_NO_AR for false, as páginas só abrem fora da produção:
 // dá pra revisar no preview da Vercel sem o público ver.
-export const CURSO_NO_AR = false;
+export const CURSO_NO_AR = true;
 
 export const cursoVisivel =
   CURSO_NO_AR || process.env.VERCEL_ENV !== "production";
