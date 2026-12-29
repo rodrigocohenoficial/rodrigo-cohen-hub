@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import CampoWhatsapp from "@/components/CampoWhatsapp";
 import { INTERMEDIARIO_URL, linkElaine } from "@/lib/curso";
@@ -28,6 +28,12 @@ export default function FormIntermediario() {
   const [enviando, setEnviando] = useState(false);
   const [pronto, setPronto] = useState(false);
   const [liberado, setLiberado] = useState(false);
+
+  // A resposta é bem menor que o formulário: sem isto, o celular para no bloco de baixo
+  const resposta = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (pronto) resposta.current?.scrollIntoView({ block: "center" });
+  }, [pronto]);
 
   const zap = linkElaine(
     `Oi, Elaine! ${nome.trim() ? `Aqui é ${nome.trim()}. ` : ""}Quero liberar o Intermediário 1 do curso do Cohen.${pronto ? " Já preenchi o pedido no site." : ""}`,
@@ -70,7 +76,7 @@ export default function FormIntermediario() {
 
   if (liberado) {
     return (
-      <div role="status">
+      <div ref={resposta} role="status">
         <h3 className={TITULO}>Acesso liberado!</h3>
         <p className="text-[16px] text-muted mt-3 mb-6">
           A sua conta e o seu primeiro trade já estão confirmados. O link das aulas foi pro seu
@@ -88,7 +94,7 @@ export default function FormIntermediario() {
 
   if (pronto) {
     return (
-      <div role="status">
+      <div ref={resposta} role="status">
         <h3 className={TITULO}>Pedido recebido.</h3>
         <p className="text-[16px] text-muted mt-3 mb-6">
           A Elaine vai conferir a sua conta e o seu primeiro trade. Quando ela liberar, o seu acesso
