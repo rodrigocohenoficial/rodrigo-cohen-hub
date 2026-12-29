@@ -9,7 +9,7 @@ import { useLiberado } from "./acesso";
 
 // O vídeo da aula 1 termina convidando pro cadastro, que aqui já foi feito.
 // Paramos logo antes desse trecho.
-const FIM: Record<number, number> = { 1: 219 };
+const FIM: Record<number, number> = { 1: 224 };
 
 export default function Player({ aula }: { aula: Aula }) {
   const liberado = useLiberado();

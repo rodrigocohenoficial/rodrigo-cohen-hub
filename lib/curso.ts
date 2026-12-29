@@ -47,8 +47,8 @@ export const MODULOS: Modulo[] = [
     aulas: [
       {
         numero: 1,
-        video: "alLJk1Q2zyM",
-        segundos: 226,
+        video: "rZYLLT4q6uI",
+        segundos: 231,
         slug: "como-se-ganha-dinheiro-no-day-trade",
         titulo: "Como se ganha dinheiro no day trade",
         resumo:
@@ -56,7 +56,7 @@ export const MODULOS: Modulo[] = [
       },
       {
         numero: 2,
-        video: "Cf7uJQy-pQE",
+        video: "QmKozlyjrOc",
         segundos: 121,
         slug: "sua-porta-de-entrada",
         titulo: "Sua porta de entrada: conta numa casa de confiança",
@@ -66,7 +66,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 3,
         slug: "quanto-dinheiro-para-comecar",
-        video: "LL5NKjYxliA",
+        video: "g0hjcoYt7hs",
         segundos: 117,
         titulo: "Quanto separar pra começar do jeito certo",
         resumo: "Como escolher um valor que deixa você aprender tranquilo.",
@@ -74,7 +74,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 4,
         slug: "rotina-de-um-trader",
-        video: "MYay-fmSYgc",
+        video: "h_1K0c9Ezi8",
         segundos: 113,
         titulo: "Um dia na vida de um trader",
         resumo: "O que fazer antes, durante e depois do pregão.",
@@ -87,7 +87,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 5,
         slug: "mini-indice-para-iniciantes",
-        video: "AuHHzQOOE2o",
+        video: "qzyj8m9kZzU",
         segundos: 98,
         titulo: "Mini índice: o queridinho de quem começa",
         resumo: "O que é o WIN, por que ele sobe e desce e quanto vale o ponto.",
@@ -95,7 +95,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 6,
         slug: "mini-dolar-para-iniciantes",
-        video: "zumxhOnXZes",
+        video: "idzZxAK2NPQ",
         segundos: 84,
         titulo: "Mini dólar: opere a moeda mais forte do mundo",
         resumo: "O que é o WDO e o que muda em relação ao índice.",
@@ -103,7 +103,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 7,
         slug: "como-ler-grafico-de-candles",
-        video: "tKmVQcAEwpU",
+        video: "xkXTnGJXVUQ",
         segundos: 92,
         titulo: "Leia o gráfico pela primeira vez",
         resumo: "O que cada candle mostra, do verde ao vermelho.",
@@ -111,7 +111,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 8,
         slug: "melhor-horario-para-day-trade",
-        video: "FVZnImrDkf0",
+        video: "KCpqAq1FdSo",
         segundos: 88,
         titulo: "As melhores horas do pregão",
         resumo: "Quando o mercado anda e quando vale fechar a tela.",
@@ -124,7 +124,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 9,
         slug: "instalar-o-tnt",
-        video: "eXIhCzkkE8E",
+        video: "OnbBD9SZsEE",
         segundos: 106,
         titulo: "Instale o TNT e ligue a sua conta",
         resumo: "Do download até a plataforma conectada, clique a clique.",
@@ -132,7 +132,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 10,
         slug: "montar-tela-de-trader",
-        video: "n11cdLfHr-g",
+        video: "0GQWe1DXvtk",
         segundos: 88,
         titulo: "Monte a sua tela de trader",
         resumo: "Uma tela limpa, só com o que você precisa.",
@@ -140,7 +140,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 11,
         slug: "como-comprar-e-vender-mini-indice",
-        video: "VPRVEd398_g",
+        video: "QYv9FAEwXk0",
         segundos: 88,
         titulo: "Compre e venda com um clique",
         resumo: "A boleta explicada, com dinheiro de mentira.",
@@ -148,7 +148,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 12,
         slug: "stop-e-alvo",
-        video: "2pNum0m0k_k",
+        video: "QAq1qN9io6k",
         segundos: 97,
         titulo: "Stop e alvo: ordens que trabalham por você",
         resumo: "Como deixar a saída pronta antes de entrar.",
@@ -161,7 +161,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 13,
         slug: "quanto-arriscar-por-trade",
-        video: "aFzVOxk9bIc",
+        video: "yxyyI0mulC8",
         segundos: 83,
         titulo: "O número que mantém você no jogo",
         resumo: "Quanto arriscar em cada trade.",
@@ -169,7 +169,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 14,
         slug: "quantos-contratos-operar",
-        video: "mp92OC0oST8",
+        video: "38gFSgzE3sw",
         segundos: 82,
         titulo: "Quantos contratos usar",
         resumo: "A conta rápida que define o tamanho da sua mão.",
@@ -177,7 +177,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 15,
         slug: "limite-de-perda-diaria",
-        video: "7LxMac6FR2I",
+        video: "IWUUn6lWPkg",
         segundos: 93,
         titulo: "Trave o seu dia e guarde o seu ganho",
         resumo: "Como configurar o limite e a meta do dia na plataforma.",
@@ -185,7 +185,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 16,
         slug: "controle-emocional-no-day-trade",
-        video: "6yCr6qUx4uM",
+        video: "gAggJhL8Nfc",
         segundos: 98,
         titulo: "Cabeça de quem ganha",
         resumo: "O que fazer com o medo, a pressa e a euforia.",
@@ -198,7 +198,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 17,
         slug: "como-identificar-tendencia",
-        video: "sfTQauyjhDQ",
+        video: "xXLQhRzDEY8",
         segundos: 88,
         titulo: "Surfe a tendência",
         resumo: "Como ver pra que lado o mercado está indo.",
@@ -206,7 +206,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 18,
         slug: "plano-de-trade",
-        video: "21y2EmtFEX8",
+        video: "CwTdz-8yB70",
         segundos: 86,
         titulo: "Seu plano em uma folha",
         resumo: "Onde entra, onde sai e quando para.",
@@ -214,7 +214,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 19,
         slug: "replay-de-mercado",
-        video: "K4C95uEOezo",
+        video: "RRKxdkKNFq0",
         segundos: 82,
         titulo: "Treine com o mercado de verdade",
         resumo: "Simulação e replay: a sua academia antes do dinheiro real.",
@@ -222,7 +222,7 @@ export const MODULOS: Modulo[] = [
       {
         numero: 20,
         slug: "primeiro-trade",
-        video: "lZamvilqeH8",
+        video: "DAOBMu1JeCo",
         segundos: 96,
         titulo: "Seu primeiro trade",
         resumo: "Juntando tudo, do plano ao clique.",
