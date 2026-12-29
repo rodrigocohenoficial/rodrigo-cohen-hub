@@ -75,7 +75,7 @@ export const CONTEUDO: Record<
         <h2>Dá pra ganhar na queda também</h2>
         <p>
           Se você acha que o preço vai cair, pode vender primeiro e comprar
-          depois. Vendeu a 130.000 pontos e recomprou a 129.800? São 200 pontos a
+          depois. Vendeu a 168.000 pontos e recomprou a 167.800? São 200 pontos a
           favor: R$ 40 por contrato.
         </p>
         <h2>A conta que segura um trader no jogo</h2>
