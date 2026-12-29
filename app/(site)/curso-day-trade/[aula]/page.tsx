@@ -7,6 +7,7 @@ import RespostaRapida from "@/components/RespostaRapida";
 import { AULAS, CURSO_NO_AR, CURSO_URL, MODULOS, cursoVisivel, getAula } from "@/lib/curso";
 import { breadcrumbSchema } from "@/lib/schema";
 import Player from "../Player";
+import ProximoPasso from "../ProximoPasso";
 import { BotaoConcluir, ListaDeAulas } from "../Trilha";
 import { CONTEUDO } from "./conteudo";
 
@@ -75,6 +76,7 @@ export default async function AulaPage({ params }: PageProps) {
           </div>
           <BotaoConcluir aula={aula} />
         </div>
+        <ProximoPasso aula={aula.numero} />
 
         <div className="max-w-[720px]">
           <RespostaRapida texto={conteudo.respostaRapida} />
