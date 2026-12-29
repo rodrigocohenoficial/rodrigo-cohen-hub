@@ -1,19 +1,11 @@
 "use client";
 
+import CampoWhatsapp from "@/components/CampoWhatsapp";
+import { erroWhatsapp } from "@/lib/telefone";
 import { useEffect, useState } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 const ITERA_URL = "https://iterainvestimentos.com.br/cohen";
-
-export function mascararWhatsapp(valor: string) {
-  const d = valor.replace(/\D/g, "").slice(0, 11);
-  if (d.length === 0) return "";
-  if (d.length <= 2) return `(${d}`;
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10)
-    return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
 
 // Leva os UTMs da visita adiante pra ITERA
 function destinoItera(params: URLSearchParams) {
@@ -70,9 +62,9 @@ export default function FormItera({
       setErro("Escreva seu nome.");
       return;
     }
-    const digitos = whatsapp.replace(/\D/g, "");
-    if (digitos.length < 10) {
-      setErro("Confira seu WhatsApp com DDD.");
+    const erroNumero = erroWhatsapp(whatsapp);
+    if (erroNumero) {
+      setErro(erroNumero);
       return;
     }
     if (!aceite) {
@@ -90,7 +82,7 @@ export default function FormItera({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           nome,
-          whatsapp: digitos,
+          whatsapp,
           aceite,
           empresa,
           origem: params.get("utm_source") ?? "",
@@ -223,24 +215,7 @@ export default function FormItera({
           />
         </div>
 
-        <div>
-          <label
-            htmlFor="whatsapp"
-            className="block text-[14px] font-medium text-ink mb-1.5"
-          >
-            WhatsApp
-          </label>
-          <input
-            id="whatsapp"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel-national"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(mascararWhatsapp(e.target.value))}
-            placeholder="(21) 99999-9999"
-            className="w-full py-3.5 px-4 rounded-lg border border-line bg-white text-[16px] text-ink placeholder:text-[#9C978A] focus:border-evergreen focus:outline-none"
-          />
-        </div>
+        <CampoWhatsapp id="whatsapp" valor={whatsapp} aoMudar={setWhatsapp} />
 
         {/* Campo invisível contra robôs */}
         <input

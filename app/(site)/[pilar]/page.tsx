@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import ConviteCurso from "@/components/ConviteCurso";
 import Breadcrumb from "@/components/Breadcrumb";
 import ArticleCard from "@/components/ArticleCard";
 import { PILARES, getPilarBySlug } from "@/lib/pilares";
@@ -51,6 +52,8 @@ export default async function PilarPage({ params }: PageProps) {
       <p className="text-muted text-[17px] max-w-[52ch] mb-10">
         {pilar.descricao}
       </p>
+
+      {pilarSlug === "day-trade" && <ConviteCurso />}
 
       {artigos.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -15,6 +15,7 @@ import {
   urlAula,
 } from "@/lib/curso";
 import { breadcrumbSchema, courseSchema } from "@/lib/schema";
+import BotoesItera from "./BotoesItera";
 import Entrada from "./Entrada";
 import Teaser from "./Teaser";
 
@@ -186,6 +187,16 @@ export default function CursoPage() {
           ))}
         </ol>
         <p className="mt-6 text-[13.5px] text-[#A9BBB0]">Imagem de exemplo, em conta de simulação.</p>
+        <div className="mt-10 border-t border-bone/25 pt-8 max-w-[760px]">
+          <h3 className="font-serif font-semibold text-bone text-[clamp(24px,2.6vw,32px)] leading-[1.12]">
+            Quer essa tela pra treinar?
+          </h3>
+          <p className="mt-3 text-[17px] text-[#C5D1C9]">
+            O TNT é liberado pra quem abre a conta pelo meu link na Itera Investimentos, a casa em
+            que eu sou sócio. Se travar em algum passo, a Elaine, do meu time, abre com você.
+          </p>
+          <BotoesItera />
+        </div>
         </div>
       </section>
 

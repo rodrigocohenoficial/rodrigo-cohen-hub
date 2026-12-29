@@ -7,7 +7,8 @@ import RespostaRapida from "@/components/RespostaRapida";
 import { AULAS, CURSO_NO_AR, CURSO_URL, MODULOS, cursoVisivel, getAula } from "@/lib/curso";
 import { breadcrumbSchema } from "@/lib/schema";
 import Player from "../Player";
-import ProximoPasso from "../ProximoPasso";
+import BotoesItera from "../BotoesItera";
+import ProximoPasso, { BarraConta } from "../ProximoPasso";
 import { BotaoConcluir, ListaDeAulas } from "../Trilha";
 import { CONTEUDO } from "./conteudo";
 
@@ -43,6 +44,7 @@ export default async function AulaPage({ params }: PageProps) {
   const modulo = MODULOS.findIndex((m) => m.aulas.includes(aula)) + 1;
 
   return (
+    <div className="curso-escuro aula-escura bg-[#0A1C15] text-bone">
     <div className="scroll-mt-24 max-w-[1240px] mx-auto px-5 sm:px-7 pt-6 pb-16 grid gap-10 lg:grid-cols-[1fr_340px] items-start">
       <script
         type="application/ld+json"
@@ -59,7 +61,7 @@ export default async function AulaPage({ params }: PageProps) {
       <article className="min-w-0">
         <Link
           href={CURSO_URL}
-          className="inline-block mb-4 text-[14.5px] font-medium text-muted hover:text-evergreen"
+          className="inline-block mb-4 text-[14.5px] font-medium text-[#A9BBB0] hover:text-bone"
         >
           &larr; Curso de day trade
         </Link>
@@ -67,10 +69,10 @@ export default async function AulaPage({ params }: PageProps) {
 
         <div className="mt-6 flex flex-wrap items-start justify-between gap-5">
           <div className="max-w-[620px]">
-            <p className="text-[15px] font-medium text-[#8A6428]">
+            <p className="text-[15px] font-medium text-brass-soft">
               Aula {aula.numero} de {AULAS.length}, módulo {modulo}
             </p>
-            <h1 className="font-serif font-semibold text-evergreen text-[clamp(28px,3.8vw,42px)] leading-[1.1] tracking-[-0.015em] mt-1.5 text-balance">
+            <h1 className="font-serif font-semibold text-bone text-[clamp(28px,3.8vw,42px)] leading-[1.1] tracking-[-0.015em] mt-1.5 text-balance">
               {aula.titulo}
             </h1>
           </div>
@@ -81,8 +83,21 @@ export default async function AulaPage({ params }: PageProps) {
         <div className="max-w-[720px]">
           <RespostaRapida texto={conteudo.respostaRapida} />
           <div className="art-body">{conteudo.corpo}</div>
+          {/* As aulas 2 e 20 já terminam com esse convite */}
+          {aula.numero !== 2 && aula.numero !== 20 && (
+            <section className="mt-11 border-t border-bone/15 pt-8">
+              <h2 className="font-serif font-semibold text-[27px] leading-[1.2]">
+                Ainda sem conta? Comece por aqui
+              </h2>
+              <p className="text-[17px] text-[#D5DED7] mt-3">
+                Abrir a conta é grátis, e você não precisa depositar agora. Eu sou sócio da Itera
+                Investimentos e indico a casa em que coloquei o meu nome.
+              </p>
+              <BotoesItera aula={aula.numero} />
+            </section>
+          )}
           <FAQ items={conteudo.faq} />
-          <p className="text-[13.5px] text-muted my-8">
+          <p className="text-[13.5px] text-[#A9BBB0] my-8">
             Conteúdo educativo, sem recomendação de compra ou venda. Day trade tem risco. Resultado
             passado não garante resultado futuro.
           </p>
@@ -92,6 +107,8 @@ export default async function AulaPage({ params }: PageProps) {
       <aside className="lg:sticky lg:top-[88px]">
         <ListaDeAulas atual={aula.numero} />
       </aside>
+    </div>
+    <BarraConta aula={aula.numero} />
     </div>
   );
 }

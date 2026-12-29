@@ -1,46 +1,47 @@
 "use client";
 
-import { linkItera } from "@/lib/curso";
+import { LINK_ELAINE, linkItera } from "@/lib/curso";
+import BotoesItera from "./BotoesItera";
 import { useLiberado } from "./acesso";
 
-const WHATSAPP_ELAINE = "5511934078388";
-const BOTAO =
-  "font-semibold text-[16px] px-6 py-3.5 rounded-lg transition-colors inline-flex items-center justify-center text-center";
-
-// Aparece pra quem já fez o cadastro: TNT com a ajuda da Elaine e conta na Itera
 export default function ProximoPasso({ aula }: { aula: number }) {
-  const liberado = useLiberado();
-  if (!liberado) return null;
-  const mensagem = encodeURIComponent(
-    "Oi, Elaine! Estou no curso Day Trade do Zero, do Cohen, e quero usar o TNT. Como eu começo?",
-  );
   return (
-    <section className="mt-7 bg-paper border border-line rounded-2xl p-5 sm:p-7">
-      <h2 className="font-serif font-semibold text-evergreen text-[22px] leading-[1.2]">
+    <section className="mt-7 bg-evergreen border border-bone/15 rounded-2xl p-5 sm:p-7">
+      <h2 className="font-serif font-semibold text-bone text-[22px] leading-[1.2]">
         Treine na mesma tela que eu uso nas aulas
       </h2>
-      <p className="text-[16px] text-muted mt-2 max-w-[60ch]">
-        Ela se chama TNT e é liberada pra quem abre a conta pela Itera Investimentos, a casa em que
-        eu sou sócio, com o meu link. A Elaine, do meu time, te ajuda em cada passo no WhatsApp.
+      <p className="text-[16px] text-[#C5D1C9] mt-2 max-w-[60ch]">
+        Ela se chama TNT e é liberada pra quem abre a conta pelo meu link na Itera Investimentos, a
+        casa em que eu sou sócio. Ficou com dúvida? A Elaine, do meu time, abre com você no WhatsApp.
       </p>
-      <div className="mt-5 flex flex-col sm:flex-row gap-3">
-        <a
-          href={`https://wa.me/${WHATSAPP_ELAINE}?text=${mensagem}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${BOTAO} bg-[#187540] text-white hover:bg-[#115a30]`}
-        >
-          Quero o TNT, Elaine!
-        </a>
-        <a
-          href={linkItera(aula)}
-          target="_blank"
-          rel="noopener"
-          className={`${BOTAO} border border-evergreen text-evergreen hover:bg-bone`}
-        >
-          Abrir minha conta agora
-        </a>
-      </div>
+      <BotoesItera aula={aula} />
     </section>
+  );
+}
+
+// No celular, os dois caminhos ficam sempre à mão pra quem já fez o cadastro
+export function BarraConta({ aula }: { aula: number }) {
+  if (!useLiberado()) return null;
+  const botao =
+    "flex-1 font-semibold text-[15px] py-3 rounded-lg inline-flex items-center justify-center";
+  return (
+    <div className="lg:hidden sticky bottom-0 z-40 bg-[#0A1C15] border-t border-bone/15 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex gap-3">
+      <a
+        href={linkItera(aula)}
+        target="_blank"
+        rel="noopener"
+        className={`${botao} bg-brass-soft text-evergreen`}
+      >
+        Abrir minha conta
+      </a>
+      <a
+        href={LINK_ELAINE}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${botao} bg-[#187540] text-white`}
+      >
+        Chamar a Elaine
+      </a>
+    </div>
   );
 }

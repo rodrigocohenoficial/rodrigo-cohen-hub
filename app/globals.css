@@ -153,3 +153,50 @@ body:has(.curso-escuro) header div.rounded-full {
   color: #d5ded7;
 }
 
+/* Dentro do curso, o botão do menu que leva pro curso sobra */
+body:has(.curso-escuro) header .link-curso {
+  display: none;
+}
+
+/* ---------- Página da aula: texto, tabela, resposta rápida e perguntas no escuro ---------- */
+.aula-escura .art-body :is(p, ul, ol, td) {
+  color: #d5ded7;
+}
+.aula-escura .art-body :is(h2, h3, strong, a) {
+  color: var(--color-bone);
+}
+.aula-escura .art-body a:hover {
+  color: var(--color-brass-soft);
+}
+.aula-escura .art-body table {
+  background: #122e24;
+  border-color: #28493c;
+}
+.aula-escura .art-body th {
+  background: #1b4234;
+}
+.aula-escura .art-body td {
+  border-color: #28493c;
+}
+.aula-escura article .bg-paper.border {
+  background: #122e24;
+  border-top-color: #28493c;
+  border-right-color: #28493c;
+  border-bottom-color: #28493c;
+}
+.aula-escura article .bg-paper.border.rounded-xl {
+  border-left-color: #28493c;
+}
+.aula-escura article :is(.bg-paper.border, section) :is(h2, h4, .text-evergreen) {
+  color: var(--color-bone);
+}
+.aula-escura article .bg-paper.border .text-muted {
+  color: #a9bbb0;
+}
+
+.aula-escura article .text-brass {
+  color: var(--color-brass-soft);
+}
+body:has(.curso-escuro) footer .text-center {
+  color: #a9bbb0;
+}

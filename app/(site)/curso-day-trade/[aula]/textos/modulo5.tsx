@@ -1,9 +1,10 @@
 import DefinitionBox from "@/components/DefinitionBox";
-import { FOLHA_DO_PLANO, linkItera } from "@/lib/curso";
+import { FOLHA_DO_PLANO } from "@/lib/curso";
+import BotoesItera from "../../BotoesItera";
 import type { Textos } from "./tipos";
 
 const BOTAO =
-  "mt-6 w-full sm:w-auto inline-flex justify-center bg-evergreen !text-bone font-semibold text-[16px] px-7 py-4 rounded-lg !no-underline transition-colors hover:bg-evergreen-700";
+  "mt-6 w-full sm:w-auto inline-flex justify-center bg-brass-soft !text-evergreen font-semibold text-[16px] px-7 py-4 rounded-lg !no-underline transition-colors hover:bg-bone";
 
 export const MODULO_5: Textos = {
   "como-identificar-tendencia": {
@@ -207,9 +208,7 @@ export const MODULO_5: Textos = {
             sócio da Itera.
           </li>
         </ul>
-        <a href={linkItera(20)} target="_blank" rel="noopener" className={BOTAO}>
-          Abrir minha conta na Itera
-        </a>
+        <BotoesItera aula={20} />
       </>
     ),
   },

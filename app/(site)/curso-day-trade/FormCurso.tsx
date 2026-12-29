@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { mascararWhatsapp } from "@/app/itera/FormItera";
+import CampoWhatsapp from "@/components/CampoWhatsapp";
+import { erroWhatsapp } from "@/lib/telefone";
 import { liberar } from "./acesso";
 
 const CAMPO =
@@ -36,9 +37,9 @@ export default function FormCurso({
     e.preventDefault();
     setErro("");
 
-    const digitos = whatsapp.replace(/\D/g, "");
     if (nome.trim().length < 2) return setErro("Escreva seu nome.");
-    if (digitos.length < 10) return setErro("Confira seu WhatsApp com DDD.");
+    const erroNumero = erroWhatsapp(whatsapp);
+    if (erroNumero) return setErro(erroNumero);
     if (!aceite) return setErro("Marque a autorização pra continuar.");
 
     setEnviando(true);
@@ -51,7 +52,7 @@ export default function FormCurso({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           nome,
-          whatsapp: digitos,
+          whatsapp,
           aceite,
           empresa,
           origem: params.get("utm_source") ?? "site",
@@ -93,21 +94,7 @@ export default function FormCurso({
             className={CAMPO}
           />
         </div>
-        <div>
-          <label htmlFor={`${id}-whatsapp`} className="block text-[14px] font-medium text-ink mb-1.5">
-            WhatsApp
-          </label>
-          <input
-            id={`${id}-whatsapp`}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel-national"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(mascararWhatsapp(e.target.value))}
-            placeholder="(21) 99999-9999"
-            className={CAMPO}
-          />
-        </div>
+        <CampoWhatsapp id={`${id}-whatsapp`} valor={whatsapp} aoMudar={setWhatsapp} />
 
         {/* Campo invisível contra robôs */}
         <input

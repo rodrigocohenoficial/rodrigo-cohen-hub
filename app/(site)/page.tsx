@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ConviteCurso from "@/components/ConviteCurso";
 import Newsletter from "@/components/Newsletter";
 import ArticleCardHome from "@/components/ArticleCardHome";
 import PilarRow from "@/components/PilarRow";
@@ -78,6 +79,9 @@ export default function Home() {
           />
         </div>
       </section>
+
+      {/* CURSO GRATUITO */}
+      <ConviteCurso faixa />
 
       {/* 2 — DESTAQUE + ÚLTIMOS */}
       {destaque && (

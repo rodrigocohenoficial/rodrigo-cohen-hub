@@ -1,5 +1,5 @@
 import DefinitionBox from "@/components/DefinitionBox";
-import { linkItera } from "@/lib/curso";
+import BotoesItera from "../../BotoesItera";
 import type { Textos } from "./tipos";
 
 export const MODULO_1: Textos = {
@@ -95,9 +95,10 @@ export const MODULO_1: Textos = {
           <a href="https://ideas.repec.org/p/fgv/eesptd/525.html">
             estudo publicado pela FGV
           </a>{" "}
-          acompanhou quem começou no day trade de índice futuro entre 2013 e
-          2015. Dos que insistiram por pelo menos 300 dias, 97% perderam
-          dinheiro. Por isso este curso ensina proteção e treino antes do
+          acompanhou só iniciantes: gente que começou no day trade de índice
+          futuro entre 2013 e 2015. Dos que insistiram por pelo menos 300 dias,
+          97% perderam dinheiro. Quem já era trader há mais tempo ficou fora
+          dessa conta. Por isso este curso ensina proteção e treino antes do
           dinheiro de verdade.
         </p>
       </>
@@ -154,14 +155,11 @@ export const MODULO_1: Textos = {
           <li>Preencha seus dados com calma e espere a aprovação.</li>
           <li>Conta aprovada? Siga pra próxima aula, sem pressa de depositar.</li>
         </ol>
-        <a
-          href={linkItera(2)}
-          target="_blank"
-          rel="noopener"
-          className="mt-6 w-full sm:w-auto inline-flex justify-center bg-evergreen !text-bone font-semibold text-[16px] px-7 py-4 rounded-lg !no-underline transition-colors hover:bg-evergreen-700"
-        >
-          Abrir minha conta na Itera
-        </a>
+        <p>
+          Prefere fazer com alguém do lado? Chame a Elaine, do meu time, no
+          WhatsApp. Ela te acompanha até a conta abrir.
+        </p>
+        <BotoesItera aula={2} />
       </>
     ),
   },

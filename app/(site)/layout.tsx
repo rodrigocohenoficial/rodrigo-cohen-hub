@@ -21,15 +21,15 @@ export default function SiteLayout({
       <header className="sticky top-0 z-50 bg-bone/86 backdrop-blur-[10px] border-b border-line">
         <div className="max-w-[1180px] mx-auto px-7 flex items-center justify-between h-[68px]">
           <Link href="/" className="flex items-baseline gap-2.5">
-            <span className="font-serif font-semibold text-[22px] text-evergreen">
+            <span className="font-serif font-semibold text-[22px] text-evergreen whitespace-nowrap">
               Rodrigo Cohen
             </span>
-            <span className="text-[11px] tracking-[0.14em] uppercase text-muted hidden sm:inline">
+            <span className="text-[11px] tracking-[0.14em] uppercase text-muted whitespace-nowrap hidden sm:inline lg:hidden">
               Menos tela. Mais vida.
             </span>
           </Link>
 
-          <nav className="hidden lg:flex gap-[26px] text-[14.5px] font-medium text-ink">
+          <nav className="hidden lg:flex gap-[18px] xl:gap-[26px] text-[14.5px] whitespace-nowrap font-medium text-ink">
             {PILARES_NAV.map((p) => (
               <Link
                 key={p.slug}
@@ -42,7 +42,13 @@ export default function SiteLayout({
           </nav>
 
           <div className="flex items-center gap-4">
-            <div className="w-[34px] h-[34px] border border-line rounded-full grid place-items-center text-muted bg-paper">
+            <Link
+              href="/curso-day-trade"
+              className="link-curso bg-evergreen text-paper font-semibold text-[14px] px-4 py-2 rounded-lg whitespace-nowrap transition-colors hover:bg-evergreen-700"
+            >
+              Curso grátis
+            </Link>
+            <div className="w-[34px] h-[34px] border border-line rounded-full max-[380px]:hidden grid place-items-center text-muted bg-paper">
               <svg
                 width="16"
                 height="16"
@@ -124,6 +130,9 @@ export default function SiteLayout({
                 Navegação
               </span>
               <ul className="space-y-2">
+                <li>
+                  <Link href="/curso-day-trade" className="hover:text-evergreen transition-colors">Curso de day trade grátis</Link>
+                </li>
                 <li>
                   <Link href="/sobre" className="hover:text-evergreen transition-colors">Sobre</Link>
                 </li>

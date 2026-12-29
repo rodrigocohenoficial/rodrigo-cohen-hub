@@ -70,9 +70,6 @@ export default function Player({ aula }: { aula: Aula }) {
           </button>
         )}
       </div>
-      <figcaption className="text-[13px] text-muted mt-2">
-        Voz e imagem geradas por inteligência artificial, com autorização de Rodrigo Cohen.
-      </figcaption>
     </figure>
   );
 }

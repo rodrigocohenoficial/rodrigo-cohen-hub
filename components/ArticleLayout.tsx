@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ConviteCurso from "./ConviteCurso";
 import Breadcrumb from "./Breadcrumb";
 import RespostaRapida from "./RespostaRapida";
 import Toc from "./Toc";
@@ -149,6 +150,8 @@ export default function ArticleLayout({
 
           {/* 7. Corpo MDX */}
           <div className="art-body">{children}</div>
+
+          {frontmatter.pilar === "day-trade" && <ConviteCurso />}
 
           {/* 8+9. FAQ */}
           {frontmatter.faq && frontmatter.faq.length > 0 && (
