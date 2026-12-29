@@ -259,7 +259,7 @@ export const MINUTOS_TOTAIS = Math.round(
 // porque este repositório é público: veja lib/intermediario.ts.
 export const INTERMEDIARIO_URL = `${CURSO_URL}/intermediario`;
 
-export const INTERMEDIARIO_NOME = "O Simples que Dá Certo";
+export const INTERMEDIARIO_NOME = "O Simples que Funciona";
 
 export interface AulaInter {
   numero: number;
