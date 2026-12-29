@@ -15,8 +15,8 @@ const MARCA =
   "flex gap-3 items-start text-[14.5px] text-muted leading-snug cursor-pointer";
 const CAIXA = "mt-0.5 w-[18px] h-[18px] shrink-0 accent-evergreen";
 
-// Pedido de acesso ao Intermediário 1. Sai na hora quando a Itera já informou a
-// primeira operação da conta. Se não, a Elaine confere e libera.
+// Pedido de acesso ao Intermediário 1. Sai na hora pra quem o painel já viu
+// operar em conta real na XP Investimentos. O resto a Elaine confere e libera.
 export default function FormIntermediario() {
   const id = useId();
   const [nome, setNome] = useState("");

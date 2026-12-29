@@ -64,7 +64,7 @@ async function ipDoAluno() {
 }
 
 export function avisarPedido(pedido: { nome: string; telefone: string; conta: string }) {
-  // Antes de responder, o painel relê a planilha da Itera, o que pode levar uns segundos
+  // O painel confere as operações da conta antes de responder, o que pode demorar
   return chamar("pedido", pedido, 16000);
 }
 
