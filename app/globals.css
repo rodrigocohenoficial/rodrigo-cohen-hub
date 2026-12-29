@@ -130,3 +130,26 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Página do curso: cabeçalho e rodapé no fundo escuro ---------- */
+body:has(.curso-escuro) {
+  background: #0a1c15;
+}
+body:has(.curso-escuro) :is(header, footer) {
+  background: #0a1c15;
+  border-color: #28493c;
+}
+body:has(.curso-escuro) :is(header, footer) :is(a, span, li, p) {
+  color: #d5ded7;
+}
+body:has(.curso-escuro) :is(header, footer) :is(a:hover, .text-brass) {
+  color: #c7a263;
+}
+body:has(.curso-escuro) :is(header, footer) div {
+  border-color: #28493c;
+}
+body:has(.curso-escuro) header div.rounded-full {
+  background: #122e24;
+  color: #d5ded7;
+}
+

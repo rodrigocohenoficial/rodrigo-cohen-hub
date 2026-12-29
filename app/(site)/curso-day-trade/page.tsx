@@ -86,14 +86,23 @@ const PERGUNTAS = [
   },
 ];
 
+// Imagem de uma aula de cada módulo (public/curso/modulo-Nb.jpg)
+const CENAS = [
+  "Tela do TNT com o preço do mini índice na hora",
+  "Um candle verde com o preço de abertura e o de fechamento",
+  "Gráfico do TNT com a média de 20",
+  "A conta de quantos contratos usar",
+  "Lista de conferência antes do primeiro trade",
+];
+
 const H2 =
-  "font-serif font-semibold text-evergreen text-[clamp(28px,3.6vw,42px)] leading-[1.1] tracking-[-0.015em] text-balance";
+  "font-serif font-semibold text-bone text-[clamp(32px,4.6vw,56px)] leading-[1.05] tracking-[-0.02em] text-balance";
 
 export default function CursoPage() {
   if (!cursoVisivel) notFound();
 
   return (
-    <>
+    <div className="curso-escuro bg-[#0A1C15] text-bone">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -113,11 +122,11 @@ export default function CursoPage() {
         }}
       />
 
-      <section className="bg-evergreen text-bone">
+      <section>
         <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-10 lg:py-16 grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_340px] lg:grid-rows-[auto_1fr]">
           <div>
             <p className="text-[16px] font-medium text-brass-soft">Curso gratuito com Rodrigo Cohen</p>
-            <h1 className="font-serif font-semibold text-[clamp(34px,5.2vw,60px)] leading-[1.04] tracking-[-0.02em] mt-3 text-balance">
+            <h1 className="font-serif font-semibold text-[clamp(38px,6vw,72px)] leading-[1.04] tracking-[-0.02em] mt-3 text-balance">
               Aprenda day trade do zero e faça o seu primeiro trade com plano
             </h1>
             <p className="mt-5 text-[clamp(17px,1.8vw,20px)] leading-[1.5] text-[#C5D1C9] max-w-[52ch]">
@@ -137,15 +146,16 @@ export default function CursoPage() {
         </div>
       </section>
 
-      <section className="max-w-[1180px] mx-auto px-5 sm:px-7 pt-20">
-        <div className="max-w-[640px]">
+      <section className="bg-evergreen">
+        <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-20">
+        <div className="max-w-[760px]">
           <h2 className={H2}>Hoje isso parece grego. Na aula 20, é a sua tela.</h2>
-          <p className="mt-4 text-[17px] text-muted">
+          <p className="mt-4 text-[17px] text-[#A9BBB0]">
             Esta é uma compra de mini índice no TNT, a plataforma usada no curso. Quatro coisas
             contam a história inteira.
           </p>
         </div>
-        <div className="relative mt-9 rounded-xl overflow-hidden border border-evergreen/30">
+        <div className="relative mt-9 rounded-xl overflow-hidden border border-bone/15">
           <Image
             src="/curso/tela-tnt.jpg"
             alt="Tela do TNT com o gráfico do mini índice, a média de 20, o alvo, o stop e a boleta em Simulação"
@@ -167,15 +177,16 @@ export default function CursoPage() {
         </div>
         <ol className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {NA_TELA.map((p, i) => (
-            <li key={p.titulo} className="border-t-2 border-evergreen pt-4">
-              <p className="font-semibold text-[17px] text-evergreen">
+            <li key={p.titulo} className="border-t border-bone/25 pt-4">
+              <p className="font-semibold text-[18px] text-bone">
                 {i + 1}. {p.titulo}
               </p>
-              <p className="text-[15.5px] text-muted mt-1">{p.texto}</p>
+              <p className="text-[15.5px] text-[#A9BBB0] mt-1">{p.texto}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-[13.5px] text-muted">Imagem de exemplo, em conta de simulação.</p>
+        <p className="mt-6 text-[13.5px] text-[#A9BBB0]">Imagem de exemplo, em conta de simulação.</p>
+        </div>
       </section>
 
       <section id="aulas" className="max-w-[1180px] mx-auto px-5 sm:px-7 pt-24 scroll-mt-10">
@@ -184,31 +195,38 @@ export default function CursoPage() {
           {MODULOS.map((modulo, i) => (
             <div
               key={modulo.titulo}
-              className="grid gap-x-12 gap-y-4 lg:grid-cols-[320px_1fr] border-t border-line py-9"
+              className="grid gap-x-14 gap-y-6 lg:grid-cols-2 items-center border-t border-bone/15 py-12"
             >
-              <div>
-                <p className="text-[15px] font-medium text-[#8A6428]">Módulo {i + 1}</p>
-                <h3 className="font-serif font-semibold text-evergreen text-[24px] leading-[1.18] mt-1 text-balance">
-                  {modulo.titulo}
+              <div className={i % 2 ? "lg:order-2" : ""}>
+                <Image
+                  src={`/curso/modulo-${i + 1}b.jpg`}
+                  alt={CENAS[i]}
+                  width={1200}
+                  height={638}
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  className="w-full h-auto rounded-xl border border-bone/15"
+                />
+                <h3 className="font-serif font-semibold text-bone text-[clamp(24px,2.6vw,32px)] leading-[1.12] mt-5 text-balance">
+                  <span className="text-brass-soft">Módulo {i + 1}.</span> {modulo.titulo}
                 </h3>
               </div>
               <ol>
                 {modulo.aulas.map((aula) => (
-                  <li key={aula.numero} className="border-b border-line/70 last:border-0">
+                  <li key={aula.numero} className="border-b border-bone/12 last:border-0">
                     <Link
                       href={urlAula(aula)}
                       className="group grid grid-cols-[30px_1fr_auto] gap-3 py-3.5"
                     >
-                      <span className="font-serif text-[18px] leading-[1.45] text-[#8A6428] tabular-nums">
+                      <span className="font-serif text-[18px] leading-[1.45] text-brass-soft tabular-nums">
                         {aula.numero}
                       </span>
                       <span>
-                        <span className="block font-semibold text-[17px] text-ink group-hover:text-evergreen group-hover:underline underline-offset-4 decoration-brass-soft">
+                        <span className="block font-semibold text-[17px] text-bone group-hover:underline underline-offset-4 decoration-brass-soft">
                           {aula.titulo}
                         </span>
-                        <span className="block text-[15px] text-muted">{aula.resumo}</span>
+                        <span className="block text-[15px] text-[#A9BBB0]">{aula.resumo}</span>
                       </span>
-                      <span className="text-[15px] text-muted tabular-nums pt-0.5">
+                      <span className="text-[15px] text-[#A9BBB0] tabular-nums pt-0.5">
                         {tempo(aula.segundos)}
                       </span>
                     </Link>
@@ -220,17 +238,17 @@ export default function CursoPage() {
         </div>
       </section>
 
-      <section className="bg-paper border-y border-line mt-16">
+      <section className="bg-evergreen mt-16">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-16 grid gap-10 md:grid-cols-[1fr_340px] items-center">
           <div>
             <h2 className={H2}>Você termina com o plano escrito, na sua mesa</h2>
-            <p className="mt-4 text-[17px] text-muted max-w-[54ch]">
+            <p className="mt-4 text-[17px] text-[#A9BBB0] max-w-[54ch]">
               Na aula 18, você baixa esta folha e preenche com os seus números: quanto arriscar,
               onde entrar, onde sair e a hora de parar. Imprima uma por dia.
             </p>
             <a
               href="#comecar"
-              className="mt-7 inline-block bg-evergreen text-bone font-semibold text-[16px] px-7 py-4 rounded-lg transition-colors hover:bg-evergreen-700"
+              className="mt-7 inline-block bg-brass-soft text-evergreen font-semibold text-[17px] px-8 py-4 rounded-lg transition-colors hover:bg-bone"
             >
               Liberar as {AULAS.length} aulas
             </a>
@@ -241,37 +259,39 @@ export default function CursoPage() {
             width={1270}
             height={1797}
             sizes="340px"
-            className="w-full max-w-[340px] mx-auto h-auto border border-line rounded-sm"
+            className="w-full max-w-[340px] mx-auto h-auto border border-bone/15 rounded-sm"
           />
         </div>
       </section>
 
-      <section className="max-w-[1180px] mx-auto px-5 sm:px-7 pt-20 grid gap-10 md:grid-cols-[360px_1fr] md:gap-16 items-center">
-        <Image
-          src="/img/rodrigo-cohen.jpg"
-          alt="Rodrigo Cohen"
-          width={720}
-          height={900}
-          sizes="(min-width: 768px) 360px, 100vw"
-          className="w-full aspect-[4/5] object-cover object-top rounded-2xl"
-        />
+      <section className="bg-[#2F2E2D]">
+        <div className="max-w-[1180px] mx-auto px-5 sm:px-7 grid md:grid-cols-2 md:gap-14 items-center">
+          <Image
+            src="/img/rodrigo-cohen.jpg"
+            alt="Rodrigo Cohen"
+            width={2362}
+            height={3543}
+            sizes="(min-width: 768px) 560px, 100vw"
+            className="w-full aspect-[1/1] md:aspect-[4/5] object-cover object-[50%_25%] [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]"
+          />
         <div>
-          <h2 className={H2}>Quem está do outro lado da tela</h2>
-          <p className="mt-5 text-[17px] text-[#2a2823] max-w-[58ch]">
+          <h2 className={`${H2} max-md:mt-8`}>Quem está do outro lado da tela</h2>
+          <p className="mt-5 text-[17px] text-[#D5DED7] max-w-[58ch]">
             Eu sou Rodrigo Cohen. Estou no mercado desde 2000 e sou trader profissional desde 2009.
             Sou engenheiro, analista CNPI, embaixador da B3 e sócio da Itera Investimentos. Fundei a
             Trader Nation, que já passou de 61 mil alunos.
           </p>
-          <p className="mt-4 text-[17px] text-[#2a2823] max-w-[58ch]">
+          <p className="mt-4 text-[17px] text-[#D5DED7] max-w-[58ch]">
             Neste curso eu coloquei o começo em ordem: como o ganho acontece, quanto arriscar e a
             hora de desligar a tela.
           </p>
           <Link
             href="/sobre"
-            className="mt-6 inline-block font-semibold text-[16px] text-evergreen underline underline-offset-4 decoration-brass-soft hover:text-[#8A6428]"
+            className="mt-6 max-md:mb-10 inline-block font-semibold text-[16px] text-bone underline underline-offset-4 decoration-brass-soft hover:text-brass-soft"
           >
             Conheça a minha história
           </Link>
+        </div>
         </div>
       </section>
 
@@ -279,16 +299,16 @@ export default function CursoPage() {
         <h2 className={H2}>Vale pra você?</h2>
         <div className="mt-7 grid gap-8 md:grid-cols-2 md:gap-14 text-[17px]">
           <div>
-            <h3 className="font-semibold text-evergreen text-[18px]">Comece hoje se você</h3>
-            <ul className="mt-3 space-y-2.5 list-disc pl-5 marker:text-brass text-[#2a2823]">
+            <h3 className="font-semibold text-bone text-[19px]">Comece hoje se você</h3>
+            <ul className="mt-3 space-y-2.5 list-disc pl-5 marker:text-brass text-[#D5DED7]">
               <li>nunca operou e quer entender como funciona;</li>
               <li>tem uma ou duas horas por dia, mesmo à noite;</li>
               <li>topa treinar antes de colocar dinheiro.</li>
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-evergreen text-[18px]">Espere mais um pouco se você</h3>
-            <ul className="mt-3 space-y-2.5 list-disc pl-5 marker:text-brass text-[#2a2823]">
+            <h3 className="font-semibold text-bone text-[19px]">Espere mais um pouco se você</h3>
+            <ul className="mt-3 space-y-2.5 list-disc pl-5 marker:text-brass text-[#D5DED7]">
               <li>precisa desse dinheiro pra pagar as contas do mês;</li>
               <li>procura ganho garantido;</li>
               <li>ainda não montou a sua reserva de emergência.</li>
@@ -297,29 +317,29 @@ export default function CursoPage() {
         </div>
       </section>
 
-      <div className="max-w-[820px] mx-auto px-5 sm:px-7 pt-14">
+      <div className="max-w-[820px] mx-auto px-5 sm:px-7 pt-14 [&_h2]:!text-bone [&_h2]:!text-[32px] [&_h4]:!text-bone [&_p]:!text-[#A9BBB0] [&_.border]:!bg-evergreen [&_.border]:!border-bone/15">
         <FAQ items={PERGUNTAS} />
       </div>
 
-      <section className="bg-evergreen text-bone mt-12">
+      <section className="bg-brass-soft text-evergreen mt-12">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <p className="font-serif font-semibold text-[clamp(28px,3.6vw,42px)] leading-[1.1] tracking-[-0.015em] max-w-[20ch] text-balance">
             Daqui a {MINUTOS_TOTAIS} minutos de aula, você lê um gráfico.
           </p>
           <a
             href="#comecar"
-            className="shrink-0 self-start bg-brass-soft text-evergreen font-semibold text-[17px] px-8 py-4 rounded-lg transition-colors hover:bg-bone"
+            className="shrink-0 self-start bg-evergreen text-bone font-semibold text-[17px] px-8 py-4 rounded-lg transition-colors hover:bg-evergreen-700"
           >
             Começar de graça
           </a>
         </div>
       </section>
 
-      <p className="text-[13.5px] text-muted max-w-[1180px] mx-auto px-5 sm:px-7 py-8">
+      <p className="text-[13.5px] text-[#A9BBB0] max-w-[1180px] mx-auto px-5 sm:px-7 py-8">
         Conteúdo educativo, sem recomendação de compra ou venda. Day trade tem risco e você pode
         perder mais do que o valor separado pra operação. Resultado passado não garante resultado
         futuro.
       </p>
-    </>
+    </div>
   );
 }
