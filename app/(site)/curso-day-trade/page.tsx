@@ -16,6 +16,7 @@ import {
 } from "@/lib/curso";
 import { breadcrumbSchema, courseSchema } from "@/lib/schema";
 import BotoesItera from "./BotoesItera";
+import FormIntermediario from "./FormIntermediario";
 import Entrada from "./Entrada";
 import Teaser from "./Teaser";
 
@@ -56,23 +57,24 @@ const NA_TELA = [
   },
 ];
 
-// Conferido na página oficial do TNT (tnt.tradernation.com.br)
-const NO_TNT = [
+// Intermediário 1: os vídeos existem, o acesso é liberado pela Elaine
+const INTERMEDIARIO = [
   {
-    titulo: "Treino na mesma tela",
-    texto: "Você aperta Simulação e opera com o preço do mercado e dinheiro de mentira, sem trocar de conta.",
+    titulo: "Leia o mercado como gente grande",
+    aulas: ["Comece o dia na frente", "Os dias que valem o seu clique", "Dois gráficos a seu favor"],
   },
   {
-    titulo: "Freio pro dia ruim",
-    texto: "Você define a perda máxima do dia e liga a trava. Bateu, ela segura novas entradas na sua conta até o dia seguinte.",
+    titulo: "Duas entradas pra chamar de suas",
+    aulas: [
+      "As duas linhas que eu não tiro da tela",
+      "Compre no recuo: a entrada que eu uso de verdade",
+      "VWAP: a linha que os grandes olham",
+      "A sua segunda entrada: o retorno na VWAP",
+    ],
   },
   {
-    titulo: "Eu dentro da plataforma",
-    texto: "A minha sala ao vivo abre ali mesmo, com vídeo e chat, do lado do seu gráfico.",
-  },
-  {
-    titulo: "Replay, diário e uma IA",
-    texto: "Você treina num pregão passado, vê onde acerta e onde erra, e tira dúvida com a Aura.",
+    titulo: "Faça cada trade valer mais",
+    aulas: ["A conta que vira o jogo", "Ganho no bolso e trade correndo", "O seu placar de trader"],
   },
 ];
 
@@ -95,11 +97,15 @@ const PERGUNTAS = [
   },
   {
     q: "A plataforma do curso é o Profit?",
-    a: "O curso usa o TNT, o Trader Nation Terminal, a plataforma da Trader Nation, empresa que eu fundei. O Profit é a plataforma da Nelogica, bem conhecida no mercado. As duas têm gráfico e boleta. Eu escolhi o TNT porque ele junta treino em simulação, trava de perda do dia, replay, diário e a minha sala ao vivo na mesma tela.",
+    a: "O curso usa o TNT, o Trader Nation Terminal. É a plataforma da Trader Nation, empresa que eu fundei, feita 100% com IA, com recursos novos chegando o tempo todo. A IA também está dentro dela: você pergunta pra Aura sobre o gráfico, o risco e o seu dia. O Profit é da Nelogica, outra empresa, e é bem conhecido no mercado.",
   },
   {
     q: "Já uso o Profit. O curso serve pra mim?",
     a: "Serve. Índice, dólar, stop, alvo, risco e plano funcionam igual em qualquer plataforma. Só os cliques das aulas são no TNT, e quem vem do Profit se acha rápido: clicar no gráfico pra comprar e arrastar o stop é bem parecido.",
+  },
+  {
+    q: "Como eu libero o Intermediário?",
+    a: "Abra a sua conta na Itera Investimentos pelo meu link, faça pelo menos 1 trade e preencha o pedido aqui na página. A Elaine, do meu time, confere e manda o seu acesso no WhatsApp. O Day Trade do Zero continua aberto pra todo mundo, com ou sem conta.",
   },
   {
     q: "Dá pra fazer pelo celular?",
@@ -180,8 +186,8 @@ export default function CursoPage() {
         <div className="max-w-[760px]">
           <h2 className={H2}>Hoje isso parece grego. Na aula 20, é a sua tela.</h2>
           <p className="mt-4 text-[17px] text-[#A9BBB0]">
-            Esta é uma compra de mini índice no TNT, a plataforma usada no curso. Quatro coisas
-            contam a história inteira.
+            Esta é uma compra de mini índice no TNT, a plataforma da Trader Nation, feita 100% com
+            IA. Quatro coisas contam a história inteira.
           </p>
         </div>
         <div className="relative mt-9 rounded-xl overflow-hidden border border-bone/15">
@@ -215,28 +221,6 @@ export default function CursoPage() {
           ))}
         </ol>
         <p className="mt-6 text-[13.5px] text-[#A9BBB0]">Imagem de exemplo, em conta de simulação.</p>
-        <div id="tnt" className="mt-12 border-t border-bone/25 pt-8 scroll-mt-10">
-          <h3 className="font-serif font-semibold text-bone text-[clamp(24px,2.6vw,32px)] leading-[1.12]">
-            Ué, cadê o Profit?
-          </h3>
-          <p className="mt-3 text-[17px] text-[#C5D1C9] max-w-[68ch]">
-            Se você já ouviu falar de day trade, já ouviu falar do Profit, a plataforma da Nelogica.
-            Aqui a gente usa o TNT, o Trader Nation Terminal, feito pela Trader Nation, a empresa que
-            eu fundei. Ele tem o gráfico e a boleta que todo trader precisa, e mais isto:
-          </p>
-          <ul className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {NO_TNT.map((v) => (
-              <li key={v.titulo}>
-                <p className="font-semibold text-[18px] text-bone">{v.titulo}</p>
-                <p className="text-[16px] text-[#C5D1C9] mt-1 max-w-[52ch]">{v.texto}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-7 text-[17px] text-[#C5D1C9] max-w-[68ch]">
-            Já usa o Profit? Pode fazer o curso do mesmo jeito. O que você aprende aqui vale em
-            qualquer plataforma.
-          </p>
-        </div>
         <div className="mt-10 border-t border-bone/25 pt-8 max-w-[760px]">
           <h3 className="font-serif font-semibold text-bone text-[clamp(24px,2.6vw,32px)] leading-[1.12]">
             Quer essa tela pra treinar?
@@ -322,6 +306,55 @@ export default function CursoPage() {
             sizes="340px"
             className="w-full max-w-[340px] mx-auto h-auto border border-bone/15 rounded-sm"
           />
+        </div>
+      </section>
+
+      <section id="intermediario" className="scroll-mt-10">
+        <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-20 grid gap-x-14 gap-y-12 lg:grid-cols-[1fr_minmax(0,460px)] items-start">
+          <div>
+            <h2 className={H2}>Depois do básico, a força do recuo</h2>
+            <p className="mt-4 text-[17px] text-[#A9BBB0] max-w-[56ch]">
+              O Intermediário 1 tem 10 aulas com duas entradas que eu uso: a compra no recuo e o
+              retorno na VWAP. Ele abre pra quem já deu o primeiro passo:
+            </p>
+            <ol className="mt-7 space-y-5 max-w-[56ch]">
+              {[
+                ["Abra a sua conta na Itera", "Pelo meu link, ou com a Elaine ao seu lado."],
+                ["Faça pelo menos 1 trade", "Do jeito que você aprendeu: com stop, alvo e a mão certa."],
+                ["Peça o seu acesso", "A Elaine confere e manda as aulas no seu WhatsApp."],
+              ].map(([titulo, texto], i) => (
+                <li key={titulo} className="grid grid-cols-[30px_1fr] gap-3">
+                  <span className="font-serif text-[22px] leading-[1.25] text-brass-soft">{i + 1}</span>
+                  <span>
+                    <span className="block font-semibold text-[18px] text-bone">{titulo}</span>
+                    <span className="block text-[16px] text-[#A9BBB0]">{texto}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <BotoesItera />
+            <details className="mt-9 border-t border-bone/15 pt-5 group">
+              <summary className="cursor-pointer font-semibold text-[17px] text-bone hover:text-brass-soft">
+                Ver as 10 aulas do Intermediário 1
+              </summary>
+              {INTERMEDIARIO.map((m, i) => (
+                <div key={m.titulo} className="mt-5">
+                  <h3 className="font-semibold text-[16px] text-brass-soft">{m.titulo}</h3>
+                  <ol
+                    start={1 + INTERMEDIARIO.slice(0, i).reduce((n, x) => n + x.aulas.length, 0)}
+                    className="mt-1.5 list-decimal pl-6 space-y-1 text-[16px] text-[#D5DED7] marker:text-[#A9BBB0]"
+                  >
+                    {m.aulas.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </details>
+          </div>
+          <div className="bg-paper text-ink rounded-2xl p-6 sm:p-8">
+            <FormIntermediario />
+          </div>
         </div>
       </section>
 

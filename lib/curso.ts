@@ -15,10 +15,14 @@ export function linkItera(aula?: number) {
   return `https://iterainvestimentos.com.br/cohen?utm_source=site&utm_campaign=curso-day-trade&utm_content=${aula ? `aula-${aula}` : "pagina-do-curso"}`;
 }
 
-// WhatsApp da Elaine, que ajuda quem tem dificuldade pra abrir a conta
-export const LINK_ELAINE = `https://wa.me/5511934078388?text=${encodeURIComponent(
+// WhatsApp da Elaine, que ajuda a abrir a conta e libera o Intermediário
+export function linkElaine(mensagem: string) {
+  return `https://wa.me/5511934078388?text=${encodeURIComponent(mensagem)}`;
+}
+
+export const LINK_ELAINE = linkElaine(
   "Oi, Elaine! Estou no curso Day Trade do Zero, do Cohen, e quero ajuda pra abrir minha conta na Itera.",
-)}`;
+);
 
 // Página de instalação do TNT, citada na aula 9
 export const LINK_TNT = "https://tnt.tradernation.com.br";

@@ -1,0 +1,199 @@
+"use client";
+
+import { useId, useState } from "react";
+import CampoWhatsapp from "@/components/CampoWhatsapp";
+import { linkElaine } from "@/lib/curso";
+import { erroWhatsapp } from "@/lib/telefone";
+
+const CAMPO =
+  "w-full py-3.5 px-4 rounded-lg border border-line bg-white text-[16px] text-ink placeholder:text-[#9C978A] focus:border-evergreen focus:outline-none";
+const BOTAO =
+  "w-full font-semibold text-[16px] py-4 px-5 rounded-lg transition-colors inline-flex items-center justify-center text-center";
+const TITULO = "font-serif font-semibold text-evergreen text-[26px] leading-[1.15]";
+const MARCA =
+  "flex gap-3 items-start text-[14.5px] text-muted leading-snug cursor-pointer";
+const CAIXA = "mt-0.5 w-[18px] h-[18px] shrink-0 accent-evergreen";
+
+// Pedido de acesso ao Intermediário 1. Vai pra planilha que a Elaine confere.
+export default function FormIntermediario() {
+  const id = useId();
+  const [nome, setNome] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [conta, setConta] = useState("");
+  const [operou, setOperou] = useState(false);
+  const [aceite, setAceite] = useState(false);
+  const [erro, setErro] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [pronto, setPronto] = useState(false);
+
+  const zap = linkElaine(
+    `Oi, Elaine! ${nome.trim() ? `Aqui é ${nome.trim()}. ` : ""}Quero liberar o Intermediário 1 do curso do Cohen.${pronto ? " Já preenchi o pedido no site." : ""}`,
+  );
+
+  async function enviar(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setErro("");
+    if (nome.trim().length < 2) return setErro("Escreva seu nome.");
+    const erroNumero = erroWhatsapp(whatsapp);
+    if (erroNumero) return setErro(erroNumero);
+    if (conta.length < 4) return setErro("Escreva o número da sua conta. São só números.");
+    if (!operou) return setErro("Falta o primeiro trade. Quando fizer, volte aqui e peça o acesso.");
+    if (!aceite) return setErro("Marque a autorização pra continuar.");
+
+    const empresa = new FormData(e.currentTarget).get("empresa");
+    setEnviando(true);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome,
+          whatsapp,
+          aceite,
+          empresa,
+          origem: "site",
+          campanha: "liberar-intermediario-1",
+          conteudo: `conta ${conta} | disse que já fez 1 trade`,
+        }),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setPronto(true);
+    } catch {
+      setErro("O pedido não foi enviado. Tente de novo ou chame a Elaine no botão verde.");
+    }
+    setEnviando(false);
+  }
+
+  if (pronto) {
+    return (
+      <div role="status">
+        <h3 className={TITULO}>Pedido recebido.</h3>
+        <p className="text-[16px] text-muted mt-3 mb-6">
+          A Elaine vai conferir a sua conta e o seu primeiro trade. Quer adiantar? Mande um oi pra
+          ela agora.
+        </p>
+        <a
+          href={zap}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${BOTAO} bg-[#187540] text-white hover:bg-[#115a30]`}
+        >
+          Avisar a Elaine no WhatsApp
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <h3 className={TITULO}>Já fez os dois primeiros passos?</h3>
+      <p className="text-[16px] text-muted mt-3 mb-6">Peça aqui o seu acesso ao Intermediário 1.</p>
+      <form onSubmit={enviar} noValidate className="space-y-4">
+        <div>
+          <label htmlFor={`${id}-nome`} className="block text-[14px] font-medium text-ink mb-1.5">
+            Nome
+          </label>
+          <input
+            id={`${id}-nome`}
+            type="text"
+            autoComplete="name"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Seu nome e sobrenome"
+            className={CAMPO}
+          />
+        </div>
+        <CampoWhatsapp id={`${id}-whatsapp`} valor={whatsapp} aoMudar={setWhatsapp} />
+        <div>
+          <label htmlFor={`${id}-conta`} className="block text-[14px] font-medium text-ink mb-1.5">
+            Número da sua conta na XP Investimentos
+          </label>
+          <input
+            id={`${id}-conta`}
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            value={conta}
+            onChange={(e) => setConta(e.target.value.replace(/\D/g, "").slice(0, 12))}
+            placeholder="Só os números"
+            aria-describedby={`${id}-conta-ajuda`}
+            className={CAMPO}
+          />
+          <p id={`${id}-conta-ajuda`} className="text-[13.5px] text-muted mt-1.5">
+            Só o número da conta. Senha, nunca.
+          </p>
+        </div>
+
+        {/* Campo invisível contra robôs */}
+        <input
+          type="text"
+          name="empresa"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
+        <label className={`${MARCA} pt-1`}>
+          <input
+            type="checkbox"
+            checked={operou}
+            onChange={(e) => {
+              setOperou(e.target.checked);
+              setErro("");
+            }}
+            className={CAIXA}
+          />
+          <span>Já fiz pelo menos 1 trade.</span>
+        </label>
+        <label className={MARCA}>
+          <input
+            type="checkbox"
+            checked={aceite}
+            onChange={(e) => {
+              setAceite(e.target.checked);
+              setErro("");
+            }}
+            className={CAIXA}
+          />
+          <span>
+            Autorizo Rodrigo Cohen a guardar estes dados pra conferir a minha conta e a falar comigo
+            sobre o curso e investimentos. Veja a{" "}
+            <a
+              href="/privacidade"
+              target="_blank"
+              rel="noopener"
+              className="text-evergreen underline underline-offset-2"
+            >
+              política de privacidade
+            </a>
+            .
+          </span>
+        </label>
+
+        {erro && (
+          <p role="alert" className="text-[14px] font-medium text-[#A33A2B]">
+            {erro}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={enviando}
+          className={`${BOTAO} bg-evergreen text-bone hover:bg-evergreen-700 disabled:opacity-70`}
+        >
+          {enviando ? "Um instante..." : "Pedir meu acesso"}
+        </button>
+        <a
+          href={zap}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${BOTAO} border border-[#187540] text-[#187540] hover:bg-[#187540] hover:text-white`}
+        >
+          Falar direto com a Elaine
+        </a>
+      </form>
+    </>
+  );
+}

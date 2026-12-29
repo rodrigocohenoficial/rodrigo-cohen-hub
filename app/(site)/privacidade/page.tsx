@@ -19,7 +19,8 @@ export default function PrivacidadePage() {
       <div className="art-body">
         <h2>Quais dados eu guardo</h2>
         <p>
-          Nome e WhatsApp que você escreve nos formulários deste site. Também
+          Nome e WhatsApp que você escreve nos formulários deste site. No pedido
+          do curso Intermediário, também o número da sua conta. Além disso,
           guardo de qual link você chegou (por exemplo, um post no Instagram),
           a data e a hora do cadastro.
         </p>
