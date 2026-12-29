@@ -56,6 +56,26 @@ const NA_TELA = [
   },
 ];
 
+// Conferido na página oficial do TNT (tnt.tradernation.com.br)
+const NO_TNT = [
+  {
+    titulo: "Treino na mesma tela",
+    texto: "Você aperta Simulação e opera com o preço do mercado e dinheiro de mentira, sem trocar de conta.",
+  },
+  {
+    titulo: "Freio pro dia ruim",
+    texto: "Você define a perda máxima do dia e liga a trava. Bateu, ela segura novas entradas na sua conta até o dia seguinte.",
+  },
+  {
+    titulo: "Eu dentro da plataforma",
+    texto: "A minha sala ao vivo abre ali mesmo, com vídeo e chat, do lado do seu gráfico.",
+  },
+  {
+    titulo: "Replay, diário e uma IA",
+    texto: "Você treina num pregão passado, vê onde acerta e onde erra, e tira dúvida com a Aura.",
+  },
+];
+
 const PERGUNTAS = [
   {
     q: "O curso de day trade é gratuito mesmo?",
@@ -72,6 +92,14 @@ const PERGUNTAS = [
   {
     q: "Preciso abrir conta em corretora?",
     a: "Pra assistir às aulas, não. Pra usar o TNT, a plataforma do módulo 3, sim: ele é exclusivo pra conta da XP Investimentos aberta pela Itera Investimentos pelo meu link. Eu sou sócio da Itera.",
+  },
+  {
+    q: "A plataforma do curso é o Profit?",
+    a: "O curso usa o TNT, o Trader Nation Terminal, a plataforma da Trader Nation, empresa que eu fundei. O Profit é a plataforma da Nelogica, bem conhecida no mercado. As duas têm gráfico e boleta. Eu escolhi o TNT porque ele junta treino em simulação, trava de perda do dia, replay, diário e a minha sala ao vivo na mesma tela.",
+  },
+  {
+    q: "Já uso o Profit. O curso serve pra mim?",
+    a: "Serve. Índice, dólar, stop, alvo, risco e plano funcionam igual em qualquer plataforma. Só os cliques das aulas são no TNT, e quem vem do Profit se acha rápido: clicar no gráfico pra comprar e arrastar o stop é bem parecido.",
   },
   {
     q: "Dá pra fazer pelo celular?",
@@ -187,6 +215,28 @@ export default function CursoPage() {
           ))}
         </ol>
         <p className="mt-6 text-[13.5px] text-[#A9BBB0]">Imagem de exemplo, em conta de simulação.</p>
+        <div id="tnt" className="mt-12 border-t border-bone/25 pt-8 scroll-mt-10">
+          <h3 className="font-serif font-semibold text-bone text-[clamp(24px,2.6vw,32px)] leading-[1.12]">
+            Ué, cadê o Profit?
+          </h3>
+          <p className="mt-3 text-[17px] text-[#C5D1C9] max-w-[68ch]">
+            Se você já ouviu falar de day trade, já ouviu falar do Profit, a plataforma da Nelogica.
+            Aqui a gente usa o TNT, o Trader Nation Terminal, feito pela Trader Nation, a empresa que
+            eu fundei. Ele tem o gráfico e a boleta que todo trader precisa, e mais isto:
+          </p>
+          <ul className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {NO_TNT.map((v) => (
+              <li key={v.titulo}>
+                <p className="font-semibold text-[18px] text-bone">{v.titulo}</p>
+                <p className="text-[16px] text-[#C5D1C9] mt-1 max-w-[52ch]">{v.texto}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-7 text-[17px] text-[#C5D1C9] max-w-[68ch]">
+            Já usa o Profit? Pode fazer o curso do mesmo jeito. O que você aprende aqui vale em
+            qualquer plataforma.
+          </p>
+        </div>
         <div className="mt-10 border-t border-bone/25 pt-8 max-w-[760px]">
           <h3 className="font-serif font-semibold text-bone text-[clamp(24px,2.6vw,32px)] leading-[1.12]">
             Quer essa tela pra treinar?

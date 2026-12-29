@@ -18,6 +18,10 @@ export const MODULO_3: Textos = {
         q: "Quem pode usar o TNT?",
         a: "Quem tem conta da XP Investimentos aberta pela Itera Investimentos pelo meu link. Eu sou sócio da Itera.",
       },
+      {
+        q: "O TNT é a mesma coisa que o Profit?",
+        a: "São plataformas diferentes. O Profit é da Nelogica. O TNT é da Trader Nation, empresa que eu fundei, e junta gráfico, boleta, simulação, trava de perda do dia, replay, diário e a minha sala ao vivo na mesma tela.",
+      },
     ],
     corpo: (
       <>
