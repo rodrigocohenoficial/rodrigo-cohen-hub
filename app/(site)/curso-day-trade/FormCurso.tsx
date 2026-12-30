@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import CampoWhatsapp from "@/components/CampoWhatsapp";
 import { erroWhatsapp } from "@/lib/telefone";
-import { liberar } from "./acesso";
+import { cadastrar, liberar } from "./acesso";
 
 const CAMPO =
   "w-full py-3.5 px-4 rounded-lg border border-line bg-white text-[16px] text-ink placeholder:text-[#9C978A] focus:border-evergreen focus:outline-none";
@@ -46,26 +46,17 @@ export default function FormCurso({
     const params = new URLSearchParams(window.location.search);
     const empresa = new FormData(e.currentTarget).get("empresa");
 
-    try {
-      await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome,
-          whatsapp,
-          aceite,
-          empresa,
-          origem: params.get("utm_source") ?? "site",
-          campanha: params.get("utm_campaign") ?? "curso-day-trade",
-          conteudo: [params.get("utm_content"), nivel && `nivel: ${nivel}`]
-            .filter(Boolean)
-            .join(" | "),
-        }),
-        signal: AbortSignal.timeout(6000),
-      });
-    } catch {
-      // Se a planilha falhar, a pessoa entra no curso do mesmo jeito
-    }
+    await cadastrar({
+      nome,
+      whatsapp,
+      aceite,
+      empresa,
+      origem: params.get("utm_source") ?? "site",
+      campanha: params.get("utm_campaign") ?? "curso-day-trade",
+      conteudo: [params.get("utm_content"), nivel && `nivel: ${nivel}`]
+        .filter(Boolean)
+        .join(" | "),
+    });
 
     setEnviando(false);
     liberar(inicio);

@@ -1,10 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import type { Aula } from "@/lib/curso";
 import FormCurso from "./FormCurso";
 import VideoAula from "./VideoAula";
-import { useLiberado } from "./acesso";
+import { enviarPendente, useLiberado } from "./acesso";
 
 // O vídeo da aula 1 termina convidando pro cadastro, que aqui já foi feito.
 // Paramos logo antes desse trecho.
@@ -13,6 +14,10 @@ const FIM: Record<number, number> = { 1: 224 };
 export default function Player({ aula }: { aula: Aula }) {
   const liberado = useLiberado();
   const capa = `/curso/aula-${aula.numero}.jpg`;
+
+  useEffect(() => {
+    void enviarPendente();
+  }, []);
 
   if (!liberado) {
     return (

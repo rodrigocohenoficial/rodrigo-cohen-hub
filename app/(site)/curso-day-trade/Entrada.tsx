@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AULAS, MODULOS, urlAula } from "@/lib/curso";
 import FormCurso from "./FormCurso";
-import { useLiberado, useProximaAula } from "./acesso";
+import { enviarPendente, useLiberado, useProximaAula } from "./acesso";
 
 const PERGUNTAS = [
   {
@@ -50,6 +50,10 @@ export default function Entrada() {
   const proxima = useProximaAula();
   const [respostas, setRespostas] = useState<number[]>([]);
   const [pulou, setPulou] = useState(false);
+
+  useEffect(() => {
+    void enviarPendente();
+  }, []);
 
   if (liberado) {
     return (

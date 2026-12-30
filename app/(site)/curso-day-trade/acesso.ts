@@ -9,6 +9,7 @@ const LIBERADO = "curso-day-trade";
 const FEITAS = "curso-day-trade-feitas";
 const INICIO = "curso-day-trade-inicio";
 const EVENTO = "curso-day-trade-mudou";
+const PENDENTE = "curso-day-trade-cadastro";
 
 // Navegador sem armazenamento: vale só pra esta visita
 const memoria = new Map<string, string>();
@@ -52,6 +53,37 @@ export function useLiberado() {
 export function liberar(inicio = 1) {
   gravar(INICIO, String(inicio));
   gravar(LIBERADO, "1");
+}
+
+// O cadastro fica guardado neste navegador até a planilha confirmar.
+// Se não confirmar, a próxima página do curso manda de novo.
+let envio: Promise<void> | null = null;
+
+export function enviarPendente() {
+  const cadastro = ler(PENDENTE);
+  if (!cadastro) return Promise.resolve();
+  envio ??= fetch("/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: cadastro,
+    // Termina o envio mesmo se a pessoa trocar de página
+    keepalive: true,
+  })
+    .then((res) => {
+      // 400 é dado recusado: mandar de novo daria no mesmo
+      if ((res.ok || res.status === 400) && ler(PENDENTE) === cadastro) gravar(PENDENTE, "");
+    })
+    .catch(() => {})
+    .finally(() => {
+      envio = null;
+    });
+  return envio;
+}
+
+// Espera no máximo 6 segundos: a pessoa entra no curso de qualquer jeito
+export function cadastrar(dados: object) {
+  gravar(PENDENTE, JSON.stringify(dados));
+  return Promise.race([enviarPendente(), new Promise((r) => setTimeout(r, 6000))]);
 }
 
 export function useFeitas() {
