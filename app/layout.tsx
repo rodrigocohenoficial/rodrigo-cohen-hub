@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
+import { LINK_ELAINE } from "@/lib/curso";
 import { SITE_URL } from "@/lib/site";
 import { organizationSchema } from "@/lib/schema";
+import Medidor from "@/components/Medidor";
 import "./globals.css";
 
 const inter = Inter({
@@ -48,6 +50,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen">
         {children}
+        <Medidor linkElaine={LINK_ELAINE} />
       </body>
     </html>
   );

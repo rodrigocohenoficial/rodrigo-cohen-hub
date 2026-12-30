@@ -24,6 +24,11 @@ export default function PrivacidadePage() {
           guardo de qual link você chegou (por exemplo, um post no Instagram),
           a data e a hora do cadastro.
         </p>
+        <p>
+          Também conto as visitas e os cliques nos botões do site, sem cookies
+          e sem saber quem você é. Essa contagem é feita pela Vercel, a empresa
+          que hospeda o site.
+        </p>
 
         <h2>Pra que uso</h2>
         <p>

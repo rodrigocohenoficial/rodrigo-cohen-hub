@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { track } from "@vercel/analytics";
 import { ArrowRight } from "lucide-react";
 import CampoWhatsapp from "@/components/CampoWhatsapp";
 import { erroWhatsapp } from "@/lib/telefone";
@@ -58,6 +59,7 @@ export default function FormCurso({
         .join(" | "),
     });
 
+    track("Cadastro no curso");
     setEnviando(false);
     liberar(inicio);
     aoLiberar?.();

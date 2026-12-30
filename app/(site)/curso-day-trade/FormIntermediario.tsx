@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import CampoWhatsapp from "@/components/CampoWhatsapp";
 import { INTERMEDIARIO_URL, linkElaine } from "@/lib/curso";
 import { erroWhatsapp } from "@/lib/telefone";
@@ -68,6 +69,7 @@ export default function FormIntermediario() {
       if (!res.ok) throw new Error(String(res.status));
       setLiberado((await res.json()).liberado === true);
       setPronto(true);
+      track("Pedido do Intermediário");
     } catch {
       setErro("O pedido não foi enviado. Tente de novo ou chame a Elaine no botão verde.");
     }
